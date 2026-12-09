@@ -1,4 +1,5 @@
 _site/
+_remote/
 tmp/
 node_modules/
 .bundle-cache/

@@ -34,6 +34,9 @@
                 <a href="{{ page.badge.url }}"><img src="{{ page.badge.img-src }}" alt="{{ page.badge.alt }}" height="{{ page.badge.height }}"></a>
               {%- endif -%}
               <br><br>
+              {%- if page.btn.docs.url -%}
+              <a class="btn-preview" href="{{ page.btn.docs.url | relative_url }}">{{ page.btn.docs.title | default: 'Documentation' }}</a>
+              {%- endif -%}
               {%- if page.btn.preview.url -%}
               <a class="btn-preview" href="{{ page.btn.preview.url }}" target="_blank">{{ page.btn.preview.title }}</a>
               {%- endif -%}

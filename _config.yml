@@ -4,6 +4,19 @@ url: "https://rawfeed.github.io"
 # the subpath of your site, e.g. /blog
 baseurl: ""
 
+# Documentation rendered from other repositories (see _plugins/remote_docs.rb).
+# CI checks the docs out into _remote/<id>/ before the build; locally run `npm run docs:fetch`
+# or point the "env" variable to a local docs folder.
+remote_docs:
+  - id: rawfeed-jekyll
+    title: "rawfeed-jekyll docs"
+    repo: rawfeed/rawfeed-jekyll
+    ref: main
+    path: docs
+    url: /rawfeed-jekyll/docs/
+    env: RAWFEED_JEKYLL_DOCS # e.g. RAWFEED_JEKYLL_DOCS=../rawfeed-jekyll/docs npm run serve
+    sections: [user-guide, developer-guide] # order of the folders in the navigation
+
 # ---------- CAUTION!!! DO NOT move from here unless you REALLY know what you are doing. -----------
 
 theme: null

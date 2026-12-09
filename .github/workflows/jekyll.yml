@@ -6,6 +6,14 @@ on:
   push:
     branches:
       - main
+  # rebuild when the rawfeed-jekyll docs change (sent by rawfeed-jekyll/.github/workflows/docs.yml)
+  repository_dispatch:
+    types: [docs-updated]
+  # daily rebuild, so the remote docs are never far behind
+  schedule:
+    - cron: "0 6 * * *"
+  # manual run: Actions > GitHub Pages > Run workflow
+  workflow_dispatch:
 
 # Sets permissions for the GITHUB_TOKEN token
 permissions:
@@ -16,7 +24,16 @@ jobs:
   build-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+
+      # Documentation rendered by _plugins/remote_docs.rb (not stored in this repository)
+      - name: Checkout rawfeed-jekyll docs
+        uses: actions/checkout@v4
+        with:
+          repository: rawfeed/rawfeed-jekyll
+          ref: main
+          path: _remote/rawfeed-jekyll
+          sparse-checkout: docs
 
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -35,6 +52,8 @@ jobs:
           npm install
 
       - name: Build site
+        env:
+          REMOTE_DOCS_STRICT: "true"
         run: |
           npm run build
 
