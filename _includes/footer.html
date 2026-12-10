@@ -6,7 +6,7 @@
       <div class="col-md-4 retro-footer-col">
         <h5>{{ options.title }}</h5>
         <p>{{ options.tagline }}</p>
-        <p>Made with ❤️ by <a href="{{ options.author.url }}" target="_blank">{{ options.author.name }}</a></p>
+        <p>Made with ❤️ by {% if site.data.author_url %}<a href="{{ site.data.author_url | escape }}" target="_blank">{{ options.author.name }}</a>{% else %}{{ options.author.name }}{% endif %}</p>
       </div>
       <div class="col-md-2 retro-footer-col">
         <h5>Company</h5>
