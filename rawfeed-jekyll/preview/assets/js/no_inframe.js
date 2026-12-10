@@ -1,4 +1,1 @@
-if (window.top !== window.self) {
-  // Prevents the site from being displayed inside an <iframe>
-  window.top.location = window.self.location;
-}
+!function(){if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location}catch(o){}}}();

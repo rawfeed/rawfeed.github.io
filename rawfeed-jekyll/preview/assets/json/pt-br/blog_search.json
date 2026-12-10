@@ -1,0 +1,21 @@
+[{
+      "title"    : "Estilos de conteúdo e blocos de código — demonstração no post",
+      "date"     : "Oct 04, 2025",
+      "tags"     : "example, codeblocks, style, include, chart, ruby, html, rust, raw",
+      "url"      : "/rawfeed-jekyll/preview/pt-br/blog/estilos-de-conteudo-e-blocos-de-codigo/"
+    },{
+      "title"    : "Blocos de código — demonstração no post",
+      "date"     : "Sep 25, 2025",
+      "tags"     : "example, codeblocks, ruby, html, rust, raw",
+      "url"      : "/rawfeed-jekyll/preview/pt-br/blog/esta-postagem-demonstra-blocos-de-codigo/"
+    },{
+      "title"    : "Estilos de conteúdo — demonstração no post",
+      "date"     : "Sep 22, 2025",
+      "tags"     : "example, style, include, chart",
+      "url"      : "/rawfeed-jekyll/preview/pt-br/blog/esta-postagem-demonstra-estilos-de-conteudo-de-postagem/"
+    },{
+      "title"    : "Bem-Vindo ao Jekyll!",
+      "date"     : "Sep 20, 2025",
+      "tags"     : "welcome, jekyll, example",
+      "url"      : "/rawfeed-jekyll/preview/pt-br/blog/bem-vindo-ao-jekyll/"
+    }]

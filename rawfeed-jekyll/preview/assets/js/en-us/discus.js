@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{if(document.getElementById("disqus_thread")){var e="";!function(){var t=document,d=t.createElement("script");d.src="//"+e+".disqus.com/embed.js",d.setAttribute("data-timestamp",+new Date),(t.head||t.body).appendChild(d)}()}});
