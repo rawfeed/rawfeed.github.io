@@ -35,6 +35,14 @@ jobs:
           path: _remote/rawfeed-jekyll
           sparse-checkout: docs
 
+      - name: Checkout rawfeed-astro docs
+        uses: actions/checkout@v4
+        with:
+          repository: rawfeed/rawfeed-astro
+          ref: main
+          path: _remote/rawfeed-astro
+          sparse-checkout: docs
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:

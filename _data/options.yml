@@ -110,6 +110,7 @@ footer:
   projects:
     - { name: "rawfeed-jekyll", url: "/rawfeed-jekyll/" }
     - { name: "rawfeed-11ty", url: "https://github.com/rawfeed/rawfeed-11ty" }
+    - { name: "rawfeed-astro", url: "https://github.com/rawfeed/rawfeed-astro" }
   community:
     - { name: "GitHub", url: "https://github.com/rawfeed" }
   copyright:
