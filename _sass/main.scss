@@ -33,4 +33,17 @@
   --table-td-border-color: #{theme.theme-color(table-td-border-color, light)};
   --table-tr-odd-bg-color: #{theme.theme-color(table-tr-odd-bg-color, light)};
   --table-tr-even-bg-color: #{theme.theme-color(table-tr-even-bg-color, light)};
+  --paper: #{theme.theme-color(paper, light)};
+  --soft: #{theme.theme-color(soft, light)};
+  --desktop: #{theme.theme-color(desktop, light)};
+  --desktop-dot: #{theme.theme-color(desktop-dot, light)};
+  --panel: #{theme.theme-color(panel, light)};
+  --terminal: #{theme.theme-color(terminal, light)};
+  --terminal-bar: #{theme.theme-color(terminal-bar, light)};
+  --terminal-ink: #{theme.theme-color(terminal-ink, light)};
+  --terminal-muted: #{theme.theme-color(terminal-muted, light)};
+  --prompt: #{theme.theme-color(prompt, light)};
+  --hover-bg: #{theme.theme-color(hover-bg, light)};
+  --hover-ink: #{theme.theme-color(hover-ink, light)};
+  --muted: #{theme.theme-color(muted, light)};
 }

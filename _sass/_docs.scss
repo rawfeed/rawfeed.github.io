@@ -16,14 +16,14 @@
   .docs-nav-section {
     margin: 6px 4px 0;
     padding-top: 4px;
-    border-top: 1px dotted #808080;
+    border-top: 1px dotted var(--border-color);
     font-weight: bold;
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 1px;
 
     a {
-      color: #000;
+      color: var(--text-color);
       text-decoration: none;
     }
   }
@@ -33,8 +33,8 @@
   }
 
   a.active {
-    color: #000;
-    background-color: #ffff00;
+    color: var(--text-color);
+    background-color: var(--hover-bg);
     text-decoration: none;
     font-weight: bold;
   }
@@ -47,7 +47,7 @@
   gap: 6px;
   margin-bottom: 12px;
   padding-bottom: 6px;
-  border-bottom: 2px ridge #808080;
+  border-bottom: 2px ridge var(--border-color);
   font-size: 12px;
 }
 

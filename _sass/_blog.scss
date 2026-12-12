@@ -7,29 +7,29 @@
 .blog-listing li {
   padding: 8px;
   margin-bottom: 6px;
-  border: 2px ridge #808080;
-  background: #f5f0e8;
+  border: 2px ridge var(--border-color);
+  background: var(--soft);
 }
 
 .blog-listing li:hover {
-  background: #ffff00;
+  background: var(--hover-bg);
 }
 
 .blog-listing a {
   display: block;
-  color: #0000cc;
+  color: var(--color-link__light);
   text-decoration: underline;
 }
 
 .blog-listing a:hover {
-  color: #ff00ff;
-  background: #ffff00;
+  color: var(--hover-ink);
+  background: var(--hover-bg);
   text-decoration: none;
 }
 
 .blog-listing small {
   display: block;
-  color: #666666;
+  color: var(--muted);
   font-size: 11px;
 }
 
@@ -41,20 +41,20 @@
 .blog-pagination a {
   display: inline-block;
   padding: 4px 12px;
-  border: 2px outset #808080;
-  background: #d4d0c8;
-  color: #0000cc;
+  border: 2px outset var(--border-color);
+  background: var(--panel);
+  color: var(--color-link__light);
   text-decoration: none;
   font-size: 13px;
 }
 
 .blog-pagination a:hover {
-  background: #ffff00;
-  color: #ff00ff;
+  background: var(--hover-bg);
+  color: var(--hover-ink);
 }
 
 .blog-pagination .active {
-  background: #c0c0c0;
-  border: 2px inset #808080;
-  color: #666;
+  background: var(--desktop);
+  border: 2px inset var(--border-color);
+  color: var(--muted);
 }

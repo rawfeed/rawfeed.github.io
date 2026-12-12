@@ -8,7 +8,7 @@
 }
 
 .post-meta {
-  color: #666666;
+  color: var(--muted);
   font-size: 12px;
   margin: 0 0 8px;
 }
@@ -21,16 +21,16 @@
   display: inline-block;
   padding: 2px 8px;
   margin: 2px;
-  border: 1px solid #808080;
-  background: #d4d0c8;
+  border: 1px solid var(--border-color);
+  background: var(--panel);
   font-size: 11px;
-  color: #000;
+  color: var(--text-color);
   text-decoration: none;
 }
 
 .post-tag:hover {
-  background: #ffff00;
-  color: #ff00ff;
+  background: var(--hover-bg);
+  color: var(--hover-ink);
 }
 
 .post-navigation {
@@ -38,7 +38,7 @@
   justify-content: space-between;
   margin-top: 24px;
   padding-top: 12px;
-  border-top: 2px solid #808080;
+  border-top: 2px solid var(--border-color);
 }
 
 .post-navigation a {

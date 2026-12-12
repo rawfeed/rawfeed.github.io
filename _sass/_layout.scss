@@ -1,8 +1,8 @@
 .retro-wrapper {
   max-width: 960px;
   margin: 10px auto;
-  border: 2px ridge #808080;
-  background: #ffffff;
+  border: 2px ridge var(--border-color);
+  background: var(--paper);
   min-height: calc(100vh - 24px);
   display: flex;
   flex-direction: column;
@@ -20,7 +20,7 @@
 
 .retro-main {
   padding: 16px;
-  border-left: 2px ridge #808080;
+  border-left: 2px ridge var(--border-color);
   display: flex;
   flex-direction: column;
 }
