@@ -9,7 +9,7 @@ require "tempfile"
 require_relative "site_docs"
 require_relative "agent_models"
 
-module DocsTranslation
+module ContentTranslation
   EFFORTS = %w[low medium high].freeze
   SKILL = File.join(SiteDocs::ROOT, "tools/skills/docs-translation/SKILL.md")
   FRONT_MATTER = /\A---[ \t]*\r?\n(.*?)^---[ \t]*\r?\n/m
@@ -18,12 +18,13 @@ module DocsTranslation
 
   module_function
 
-  def run(args)
+  def run(command, args)
+    docs = command == "docs:translate"
     options = {}
     parser = OptionParser.new do |cli|
-      cli.banner = "Usage: bundle exec rawfeed posts:translate -a AGENT -p PROJECT"
+      cli.banner = "Usage: bundle exec rawfeed #{command} -a AGENT#{' -p PROJECT' if docs}"
       cli.on("-a", "--agent AGENT", AgentModels::AGENTS) { |value| options[:agent] = value }
-      cli.on("-p", "--project PROJECT") { |value| options[:project] = value }
+      cli.on("-p", "--project PROJECT") { |value| options[:project] = value } if docs
       cli.on("-m", "--model MODEL", "Model passed to the selected agent") { |value| options[:model] = value }
       cli.on("-e", "--effort LEVEL", EFFORTS, "low, medium, or high (Codex and Claude only)") do |value|
         options[:effort] = value
@@ -32,12 +33,45 @@ module DocsTranslation
       cli.on("-h", "--help") { puts cli; return }
     end
     parser.parse!(args)
-    abort parser.to_s unless args.empty? && options[:agent] && options[:project]
+    abort parser.to_s unless args.empty? && options[:agent] && (!docs || options[:project])
 
     agent = options.fetch(:agent)
     abort "--effort is supported only by Codex and Claude." if agent == "opencode" && options[:effort]
 
-    project = options.fetch(:project)
+    source, destination, files = docs ? docs_paths(options.fetch(:project)) : posts_paths
+    instructions = File.read(SKILL)
+    unless docs
+      instructions += "\nPreserve the front matter of the blog post. Keep its date, tags, and layout."
+    end
+
+    post_site = nil
+    files.each do |relative|
+      target = File.join(destination, relative)
+      next if File.exist?(target) && !options[:force]
+
+      original = File.read(File.join(source, relative), encoding: "UTF-8")
+      translated = translate(agent, original, instructions: instructions, model: options[:model], effort: options[:effort])
+      unless protected_text(original) == protected_text(translated) && same_metadata?(original, translated)
+        abort "Translation changed metadata, code, Liquid or links: #{relative}"
+      end
+
+      unless docs
+        post_site ||= load_post_site
+        translated = localize_post(translated, File.join(source, relative), post_site)
+      end
+      FileUtils.mkdir_p(File.dirname(target))
+      Tempfile.create(["translation-", ".md"], File.dirname(target)) do |file|
+        file.write(translated)
+        file.close
+        File.rename(file.path, target)
+      end
+      puts "Translated #{target.delete_prefix("#{SiteDocs::ROOT}/")}"
+    end
+  rescue OptionParser::ParseError, Psych::Exception, SystemCallError => e
+    abort e.message
+  end
+
+  def docs_paths(project)
     config = YAML.safe_load_file(File.join(SiteDocs::ROOT, "_config.yml"))
     doc = config.fetch("remote_docs").find { |entry| entry["id"] == project }
     abort "Unknown documentation project: #{project}" unless doc
@@ -47,26 +81,33 @@ module DocsTranslation
     abort "Documentation missing. Run bundle exec rawfeed doc --#{project} first." if files.empty?
 
     destination = File.join(SiteDocs::ROOT, "docs", "pt-br", project)
-    files.each do |relative|
-      target = File.join(destination, relative)
-      next if File.exist?(target) && !options[:force]
+    [source, destination, files]
+  end
 
-      original = File.read(File.join(source, relative), encoding: "UTF-8")
-      translated = translate(agent, original, model: options[:model], effort: options[:effort])
-      unless protected_text(original) == protected_text(translated) && same_metadata?(original, translated)
-        abort "Translation changed metadata, code, Liquid or links: #{relative}"
-      end
+  def posts_paths
+    source = File.join(SiteDocs::ROOT, "_posts")
+    files = Dir.glob("*.{md,markdown}", base: source).sort
+    abort "No source posts found in _posts/." if files.empty?
 
-      FileUtils.mkdir_p(File.dirname(target))
-      Tempfile.create(["translation-", ".md"], File.dirname(target)) do |file|
-        file.write(translated)
-        file.close
-        File.rename(file.path, target)
-      end
-      puts "Translated #{project}/#{relative}"
-    end
-  rescue OptionParser::ParseError, Psych::Exception, SystemCallError => e
-    abort e.message
+    [source, File.join(source, "pt-br"), files]
+  end
+
+  def load_post_site
+    require "jekyll"
+    config = Jekyll.configuration("source" => SiteDocs::ROOT, "config" => File.join(SiteDocs::ROOT, "_config.yml"))
+    Jekyll::Site.new(config)
+  end
+
+  def localize_post(markdown, source_path, site)
+    post = Jekyll::Document.new(source_path, site: site, collection: site.posts)
+    post.read
+    match = markdown.match(FRONT_MATTER)
+    abort "Post front matter is missing: #{source_path}" unless match
+
+    metadata = YAML.safe_load(match[1], permitted_classes: [Date, Time])
+    metadata["lang"] = "pt-BR"
+    metadata["permalink"] = "/pt-br#{post.url}"
+    "#{YAML.dump(metadata)}---\n#{match.post_match}"
   end
 
   def same_metadata?(original, translated)
@@ -91,8 +132,8 @@ module DocsTranslation
     [blocks, body.scan(LITERALS).flatten.compact]
   end
 
-  def translate(agent, source, model: nil, effort: nil)
-    prompt = "#{File.read(SKILL)}\n\nSource Markdown follows:\n\n#{source}"
+  def translate(agent, source, instructions:, model: nil, effort: nil)
+    prompt = "#{instructions}\n\nSource Markdown follows:\n\n#{source}"
     Dir.mktmpdir("rawfeed-translation-") do |dir|
       answer = File.join(dir, "answer.md")
       request = File.join(dir, "request.md")

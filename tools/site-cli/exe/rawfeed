@@ -7,7 +7,8 @@ usage = <<~HELP
   Usage:
     bundle exec rawfeed doc --rawfeed-astro | --rawfeed-jekyll | --all
     bundle exec rawfeed ai -a AGENT --models
-    bundle exec rawfeed posts:translate -a AGENT -p PROJECT
+    bundle exec rawfeed posts:translate -a AGENT
+    bundle exec rawfeed docs:translate -a AGENT -p PROJECT
 HELP
 
 case ARGV.first
@@ -15,9 +16,9 @@ when "ai"
   require_relative "../lib/agent_models"
   AgentModels.run(ARGV.drop(1))
   exit
-when "posts:translate"
-  require_relative "../lib/docs_translation"
-  DocsTranslation.run(ARGV.drop(1))
+when "posts:translate", "docs:translate"
+  require_relative "../lib/content_translation"
+  ContentTranslation.run(ARGV.first, ARGV.drop(1))
   exit
 end
 

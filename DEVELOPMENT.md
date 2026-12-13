@@ -38,18 +38,21 @@ upstream repositories. To preview unpublished source changes, set
 ## Translation
 
 Install and authenticate one of the supported agent CLIs (Codex, Claude Code,
-or OpenCode) on your machine. Fetch the project docs, then run:
+or OpenCode) on your machine. Translate source posts from `_posts/` with
+`posts:translate`. Fetch the English project documentation first when using
+`docs:translate`.
 
 ```sh
-bundle exec rawfeed posts:translate --agent codex --project rawfeed-astro
-bundle exec rawfeed posts:translate -a claude -p rawfeed-jekyll -m haiku -e high
+bundle exec rawfeed posts:translate -a codex -m gpt-6-luna -e low
+bundle exec rawfeed docs:translate -a codex -m gpt-6-luna -e low -p rawfeed-astro
 bundle exec rawfeed posts:translate --help
+bundle exec rawfeed docs:translate --help
 ```
 
 | Option | Purpose |
 | --- | --- |
 | `-a`, `--agent` | Required. Choose `codex`, `claude`, or `opencode`. |
-| `-p`, `--project` | Required. Choose `rawfeed-astro` or `rawfeed-jekyll`. The command translates that project's documentation. |
+| `-p`, `--project` | Required for `docs:translate`. Choose `rawfeed-astro` or `rawfeed-jekyll`. |
 | `-m`, `--model` | Select a model available to the chosen agent. |
 | `-e`, `--effort` | Choose `low`, `medium`, or `high` with Codex or Claude. For OpenCode, omit this option. |
 | `--force` | Regenerate existing translations for the selected project. Review the resulting diff before committing. |
@@ -63,7 +66,7 @@ bundle exec rawfeed ai --agent opencode --models
 bundle exec rawfeed ai --help
 ```
 
-Copy a model identifier from the output and pass it to `posts:translate --model`
+Copy a model identifier from the output and pass it to `--model` on either translation command
 with the same agent. Codex and OpenCode query their installed CLIs. OpenCode uses
 `provider/model` identifiers from its configured providers. Claude Code prints
 common aliases. Run `/model` in an interactive Claude Code session to see the
@@ -75,14 +78,15 @@ Omit the model and effort options to use the agent's defaults. For example, to
 regenerate the Jekyll translations with a different model or effort:
 
 ```sh
-bundle exec rawfeed posts:translate -a claude -p rawfeed-jekyll -m haiku -e medium --force
+bundle exec rawfeed docs:translate -a claude -p rawfeed-jekyll -m haiku -e medium --force
 ```
 
 The command sends the English Markdown and the [translation skill](tools/skills/docs-translation/SKILL.md)
-to the selected agent. It saves Brazilian Portuguese Markdown under
-`docs/pt-br/<project>/` and skips existing files by default. Review the translated
+to the selected agent. Posts are saved in `_posts/pt-br/` with the same filenames
+and linked to their English posts by URL. Documentation is saved in
+`docs/pt-br/<project>/`. Both commands skip existing files by default. Review the translated
 text, code blocks, and links before committing. Preview the result with
-`npm run serve` and open `/pt-br/<project>/docs/`. The site matches translations
+`npm run serve` and open `/pt-br/blog/` or `/pt-br/<project>/docs/`. The site matches documentation translations
 by their original Markdown paths.
 
 ## Deployment
