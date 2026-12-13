@@ -1,5 +1,20 @@
 @use "highlight";
 
+@font-face {
+  font-family: "RawFeed";
+  src: url("../fonts/RawFeed-Regular.woff2") format("woff2"),
+       url("../fonts/RawFeed-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.brand-word {
+  font-family: "RawFeed", var(--mono);
+  font-weight: 400;
+  font-kerning: normal;
+}
+
 :root {
   color-scheme: light;
   --paper: #f4f3ef;

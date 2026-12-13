@@ -1,3 +1,33 @@
+const brandWord = /(?<![\p{L}\p{N}_])RAWFeed(?![\p{L}\p{N}_])/u;
+const brandText = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+  acceptNode(node) {
+    const excluded = node.parentElement.closest(
+      '.brand-word, pre, code, kbd, samp, script, style, svg, math, form, button, select, textarea, [hidden]'
+    );
+    return !excluded && brandWord.test(node.data)
+      ? NodeFilter.FILTER_ACCEPT
+      : NodeFilter.FILTER_REJECT;
+  },
+});
+
+const brandNodes = [];
+while (brandText.nextNode()) brandNodes.push(brandText.currentNode);
+
+for (const node of brandNodes) {
+  const parts = node.data.split(brandWord);
+  const fragment = document.createDocumentFragment();
+  fragment.append(parts[0]);
+
+  for (const text of parts.slice(1)) {
+    const word = document.createElement('span');
+    word.className = 'brand-word';
+    word.textContent = 'RAWFeed';
+    fragment.append(word, text);
+  }
+
+  node.replaceWith(fragment);
+}
+
 document.querySelectorAll('.prose table').forEach(table => {
   if (table.closest('pre')) return;
   const wrapper = document.createElement('div');
