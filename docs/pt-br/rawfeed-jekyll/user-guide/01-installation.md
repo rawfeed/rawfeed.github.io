@@ -26,6 +26,13 @@ sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)"
 
 Escolha o modo local ou Docker e informe um destino. O padrão é `my-site`. O instalador verifica os requisitos, clona o projeto inicial e prepara as dependências. Se o destino já existir, escolha outro.
 
+Para pular as perguntas, informe o modo e o destino após `--`:
+
+```sh
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)" -- --local my-site
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)" -- --docker my-site
+```
+
 ## Opção 2: instalação manual local
 
 ```sh

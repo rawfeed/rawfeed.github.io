@@ -44,12 +44,11 @@ Run one of these commands from the directory where you want to create the projec
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-hugo.sh)"
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)"
 ```
 
-Astro requires Git, npm and Node.js 22.23.4 or newer. The installer defaults to
-`./rawfeed-astro` and runs `npm ci`. Use `npm run serve` inside the project to
-open the preview at `http://localhost:4321`.
+Each installer asks for a destination and creates a clean site without the source repository's Git history or development documentation/tests. Astro requires Git, npm and Node.js 22.23.4 or newer; Hugo also requires Hugo Extended 0.172.0+ and Dart Sass 1.109.0+; Jekyll offers local Ruby or Docker Compose mode. Astro and Hugo install production npm dependencies. Use `npm run serve` inside Astro or Hugo to open the preview at `http://localhost:4321`, or the Jekyll local/Docker command at `http://localhost:4000`.
 
 The Jekyll installer asks for a destination and offers local or Docker mode.
 Local mode uses Git, Ruby 3.0 or newer, Bundler, Node.js and npm. Docker mode uses
@@ -60,5 +59,6 @@ To set the destination or skip the prompts, pass arguments after `--`.
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)" -- "./my Astro site"
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-hugo.sh)" -- "./my Hugo site"
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)" -- --docker "./my Jekyll site"
 ```

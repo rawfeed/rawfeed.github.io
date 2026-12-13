@@ -12,13 +12,20 @@ case ${1-} in
   -*) usage >&2; exit 1 ;;
 esac
 [ "$#" -le 1 ] || fail 'Specify one destination.'
-destination=${1-rawfeed-astro}
+if [ "$#" -eq 0 ]; then
+  printf 'Destination [rawfeed-astro]: '
+  read -r destination || fail 'No destination provided.'
+  destination=${destination:-rawfeed-astro}
+else
+  destination=$1
+fi
 [ -n "$destination" ] || fail 'The destination cannot be empty.'
 case $destination in /*) ;; *) destination=$PWD/$destination ;; esac
 while [ "${destination%/}" != "$destination" ] && [ "$destination" != / ]; do
   destination=${destination%/}
 done
-[ ! -L "$destination" ] || fail "Destination is a symbolic link: $destination"
+[ ! -e "$destination" ] && [ ! -L "$destination" ] ||
+  fail "Destination already exists: $destination"
 
 command -v node >/dev/null || fail "Install Node.js $minimum or newer."
 for command in git npm; do
@@ -33,27 +40,10 @@ node -e '
   }
 ' "$minimum" || fail "Node.js $minimum or newer is required (found $(node --version))."
 
-if [ -e "$destination" ]; then
-  [ -d "$destination" ] || fail "Destination already exists: $destination"
-  destination=$(cd -P "$destination" && pwd -P)
-  root=$(git -C "$destination" rev-parse --show-toplevel 2>/dev/null) ||
-    fail "Destination is not a RAWFeed Astro checkout: $destination"
-  [ "$root" = "$destination" ] || fail "Destination is inside another repository: $destination"
-  origin=$(git -C "$destination" config --get remote.origin.url) ||
-    fail 'The checkout has no origin.'
-  case ${origin%.git} in
-    https://github.com/rawfeed/rawfeed-astro|git@github.com:rawfeed/rawfeed-astro|ssh://git@github.com/rawfeed/rawfeed-astro) ;;
-    *) fail "Unexpected Git origin: $origin" ;;
-  esac
-  printf 'Using existing checkout: %s\n' "$destination"
-else
-  printf 'Cloning RAWFeed Astro into %s\n' "$destination"
-  git clone --depth 1 -- "$repo" "$destination" || fail 'Git clone failed.'
-fi
-
+printf 'Downloading RAWFeed Astro into %s\n' "$destination"
+git clone --depth 1 -- "$repo" "$destination" || fail 'Git clone failed.'
 cd "$destination"
-node -e 'if (require("./package.json").name !== "rawfeed-astro") process.exit(1)' ||
-  fail 'Invalid RAWFeed Astro package.json.'
+rm -rf .git .github docs tests DEVELOPMENT.md || fail 'Could not remove development files.'
 [ -f package-lock.json ] || fail 'package-lock.json is required.'
-npm ci || fail 'npm ci failed.'
+npm ci --omit=dev || fail 'npm ci failed.'
 printf '\nRAWFeed Astro is ready in %s\nRun npm run serve there, then open http://localhost:4321.\n' "$destination"
