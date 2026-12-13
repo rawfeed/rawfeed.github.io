@@ -32,20 +32,15 @@
   --mono: "IBM Plex Mono", "DejaVu Sans Mono", Consolas, monospace;
   --measure: 72ch;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #1b1c1a;
-    --ink: #e2e0d7;
-    --muted: #aaa99f;
-    --accent: #f2a99d;
-    --border: #73766b;
-    --soft: #252722;
-    --inline-code: #ff83bd;
-    --terminal: #10120f;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #1b1c1a; --ink: #e2e0d7; --muted: #aaa99f; --accent: #f2a99d;
+  --border: #73766b; --soft: #252722; --inline-code: #ff83bd; --terminal: #10120f;
 }
+
+.preferences { display:flex; justify-content:flex-end; gap:1rem; font-size:.8rem; }
+.theme-toggle { color:var(--accent); background:none; border:0; font:inherit; cursor:pointer; }
 
 *, *::before, *::after { box-sizing: border-box; }
 body {

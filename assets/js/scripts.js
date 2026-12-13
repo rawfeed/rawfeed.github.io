@@ -68,3 +68,10 @@ document.querySelectorAll('.prose pre').forEach(pre => {
   pre.before(wrapper);
   wrapper.append(button, pre);
 });
+document.querySelectorAll('.theme-toggle').forEach(button => button.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('theme', theme); } catch {}
+  button.setAttribute('aria-pressed', String(theme === 'dark'));
+  button.querySelector('.theme-label').textContent = theme === 'dark' ? 'light' : 'dark';
+}));

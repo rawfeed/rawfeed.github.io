@@ -1,7 +1,19 @@
 {%- include data.liquid -%}
 <header class="wrap site-header">
+  <div class="preferences"><a class="github-link" href="https://github.com/rawfeed" aria-label="RAWFeed on GitHub">GitHub ↗</a>{% assign translation = site.data.translations[page.url] %}
+    {% if page.lang == 'pt-BR' %}
+      <span lang="pt-BR" aria-current="true">PT</span>
+      {% if translation %}<a href="{{ translation | relative_url }}" lang="en-US" hreflang="en-US" aria-label="English">EN</a>{% endif %}
+    {% else %}
+      <span lang="en-US" aria-current="true">EN</span>
+      {% if translation %}<a href="{{ translation | relative_url }}" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>{% endif %}
+    {% endif %}
+    <button type="button" class="theme-toggle" aria-label="Toggle light/dark theme" aria-pressed="false">[ <span class="theme-label">dark</span> ]</button></div>
+  {% assign nav_prefix = '' %}
+  {% if page.lang == 'pt-BR' %}{% assign nav_prefix = '/pt-br' %}{% endif %}
+  {% assign local_home = nav_prefix | append: '/' %}
   <div class="masthead">
-    <a class="site-mark" href="{{ home_url }}" aria-label="RAWFeed home">
+    <a class="site-mark" href="{{ local_home | relative_url }}" aria-label="RAWFeed home">
       <span aria-hidden="true">
         <svg class="r" viewBox="154 181 253 325" preserveAspectRatio="none"><path fill-rule="evenodd" d="M154 261H344L392 307V380L351 418L407 479V506H344L264 423H223V506H154ZM223 319V367H322V319Z"/></svg>
         <svg class="a" viewBox="420 272 230 234"><path fill-rule="evenodd" d="M420 330L474 272H595L650 330V506H583V437H486V506H420ZM486 331V381H583V331Z"/></svg>
@@ -21,7 +33,8 @@
   <nav class="menu" aria-label="Main menu">
     {% for link in options.footer.company %}
       {% unless link.url == '/blog/' and blog_.enable == false %}
-        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.name }}</a>
+        {% assign nav_url = link.url | prepend: nav_prefix %}
+        <a href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} aria-current="page"{% endif %}>{% if page.lang == 'pt-BR' %}{% case link.name %}{% when 'Home' %}Início{% when 'About' %}Sobre{% when 'Contribute' %}Contribua{% else %}{{ link.name }}{% endcase %}{% else %}{{ link.name }}{% endif %}</a>
       {% endunless %}
     {% endfor %}
     <a href="{{ options.github.url }}">GitHub</a>

@@ -17,14 +17,14 @@ layout: default
     {% endfor %}
   </ul>
 {% else %}
-  <p>No posts yet.</p>
+  <p>{% if page.lang == 'pt-BR' %}Nenhum post publicado.{% else %}No posts yet.{% endif %}</p>
 {% endif %}
 {% assign pager = page.blog_pager %}
 {% if pager.total > 1 %}
-  <nav class="pager" aria-label="Blog pages">
-    {% if pager.previous %}<a href="{{ pager.previous | relative_url }}" rel="prev">Previous</a>{% endif %}
-    <span>Page {{ pager.number }} of {{ pager.total }}</span>
-    {% if pager.next %}<a href="{{ pager.next | relative_url }}" rel="next">Next</a>{% endif %}
+  <nav class="pager" aria-label="{% if page.lang == 'pt-BR' %}Páginas do blog{% else %}Blog pages{% endif %}">
+    {% if pager.previous %}<a href="{{ pager.previous | relative_url }}" rel="prev">{% if page.lang == 'pt-BR' %}Anterior{% else %}Previous{% endif %}</a>{% endif %}
+    <span>{% if page.lang == 'pt-BR' %}Página {{ pager.number }} de {{ pager.total }}{% else %}Page {{ pager.number }} of {{ pager.total }}{% endif %}</span>
+    {% if pager.next %}<a href="{{ pager.next | relative_url }}" rel="next">{% if page.lang == 'pt-BR' %}Próxima{% else %}Next{% endif %}</a>{% endif %}
   </nav>
 {% endif %}
-<p><a href="{{ '/feed.xml' | relative_url }}">Atom feed</a></p>
+<p><a href="{{ '/feed.xml' | relative_url }}">{% if page.lang == 'pt-BR' %}Feed Atom{% else %}Atom feed{% endif %}</a></p>

@@ -12,9 +12,25 @@ layout: default
   </header>
   {{ content }}
   {% include post-tags.html tags=page.tags %}
-  <nav class="pager" aria-label="Posts">
-    <a href="{{ '/blog/' | relative_url }}">All posts</a>
-    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev">{{ page.previous.title | escape }}</a>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next">{{ page.next.title | escape }}</a>{% endif %}
+  {% assign locale = page.lang | default: 'en-US' %}
+  {% assign blog_url = '/blog/' %}
+  {% if locale == 'pt-BR' %}{% assign blog_url = '/pt-br/blog/' %}{% endif %}
+  {% assign local_posts = site.posts | reverse %}
+  {% assign previous_post = nil %}
+  {% assign found_current = false %}
+  {% for post in local_posts %}
+    {% assign post_locale = post.lang | default: 'en-US' %}
+    {% if post_locale != locale %}{% continue %}{% endif %}
+    {% if found_current %}{% assign next_post = post %}{% break %}{% endif %}
+    {% if post.url == page.url %}
+      {% assign found_current = true %}
+    {% else %}
+      {% assign previous_post = post %}
+    {% endif %}
+  {% endfor %}
+  <nav class="pager" aria-label="{% if locale == 'pt-BR' %}Publicações{% else %}Posts{% endif %}">
+    <a href="{{ blog_url | relative_url }}">{% if locale == 'pt-BR' %}Todos os posts{% else %}All posts{% endif %}</a>
+    {% if previous_post %}<a href="{{ previous_post.url | relative_url }}" rel="prev">{{ previous_post.title | escape }}</a>{% endif %}
+    {% if next_post %}<a href="{{ next_post.url | relative_url }}" rel="next">{{ next_post.title | escape }}</a>{% endif %}
   </nav>
 </article>

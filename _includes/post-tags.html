@@ -1,7 +1,8 @@
 {% if include.tags.size > 0 %}
   <ul class="post-tags" aria-label="Tags">
     {% for tag in include.tags %}
-      {% assign tag_url = site.data.blog_tag_urls[tag] %}
+      {% assign locale = page.lang | default: 'en-US' %}
+      {% assign tag_url = site.data.blog_tag_urls[locale][tag] %}
       <li>{% if tag_url %}<a href="{{ tag_url | relative_url }}">#{{ tag | escape }}</a>{% else %}#{{ tag | escape }}{% endif %}</li>
     {% endfor %}
   </ul>
