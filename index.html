@@ -1,43 +1,24 @@
 ---
 layout: default
-title: "Home"
+title: Home
 ---
+<section class="terminal" aria-labelledby="home-title">
+  <div class="terminal-bar">RAWFeed@github-pages: ~</div>
+  <div class="terminal-screen">
+    <p class="prompt" aria-hidden="true">$ cat about.txt</p>
+    <h1 id="home-title">Open-source themes for static sites</h1>
+    <p>RAWFeed builds simple, fast, minimal themes for Astro, Jekyll, and Eleventy.</p>
+    <a href="#projects">Browse projects</a> · <a href="{{ '/contribute/' | relative_url }}">Get involved</a>
+  </div>
+</section>
 
-<div class="text-center" style="margin-bottom: 16px;">
-  <h2>Welcome to <strong>rawfeed</strong></h2>
-  <p>Simple, fast, and minimal themes for your favorite static site generators.</p>
-</div>
+<section id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title" class="list-heading">/projects</h2>
+  <ul class="project-list">
+    {% include product-card.html slug="rawfeed-astro" version="1.0.0" description="A RAWFeed theme and static site built with Astro." url="/rawfeed-astro/" docs="rawfeed-astro" github_url="https://github.com/rawfeed/rawfeed-astro" %}
+    {% include product-card.html slug="rawfeed-jekyll" version="1.5.0" description="A minimal Jekyll theme with a console-style aesthetic and fast loading." url="/rawfeed-jekyll/" docs="rawfeed-jekyll" github_url="https://github.com/rawfeed/rawfeed-jekyll" %}
+    {% comment %} {% include product-card.html slug="rawfeed-11ty" status="Unreleased" description="A straightforward Eleventy theme with semantic HTML. Contributions are welcome." github_url="https://github.com/rawfeed/rawfeed-11ty" %} {% endcomment %}
+  </ul>
+</section>
 
-<hr>
-
-<div class="product-list">
-  {% include product-card.html
-     title=""
-     slug="rawfeed-astro"
-     version="1.0.0"
-     description="A Rawfeed theme and static site built with Astro."
-     url="/rawfeed-astro/"
-     github_url="https://github.com/rawfeed/rawfeed-astro" %}
-
-  {% include product-card.html
-     title=""
-     slug="rawfeed-jekyll"
-     version="1.5.0"
-     description="A minimal theme for Jekyll with a console-style aesthetic and fast loading."
-     url="/rawfeed-jekyll/" %}
-
-  {% include product-card.html
-     title=""
-     slug="rawfeed-11ty"
-     version=""
-     description="A straightforward Eleventy theme with no JS bloat and pure semantic HTML."
-     url="/rawfeed-11ty/"
-     status="unreleased"
-     github_url="https://github.com/rawfeed/rawfeed-11ty" %}
-</div>
-
-<hr>
-
-<p style="text-align: center; font-size: 12px; color: #666;">
-  Last updated: 2026-06-27 &mdash; All projects are open source.
-</p>
+<p class="meta">Last updated <time datetime="2026-06-27">2026-06-27</time> · All projects are open source.</p>

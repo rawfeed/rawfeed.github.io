@@ -18,3 +18,5 @@ ANNOTATIONS.txt
 _config.yml.bak
 .log
 *.gem
+
+/rawfeed-astro/

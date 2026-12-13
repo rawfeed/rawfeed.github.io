@@ -25,11 +25,12 @@ function showMenu() {
   ${kleur.underline('Commands:')}              ${kleur.underline('Description:')}
 
   install ------------------ Install '${projectName}' dependencies
-  build -------------------- Compile the website
+  build -------------------- Build and minify the Jekyll site
   serve -------------------- Create a website preview server
-  clean:all ---------------- Remove ALL dependencies and builds from the website
-  clean:cache -------------- Remove cache Jekyll
+  clean:all ---------------- Remove generated files and installed dependencies
+  clean:cache -------------- Remove Jekyll build output and caches
   help --------------------- Print this menu
+  docs:fetch --------------- Fetch the project documentation for Jekyll
 
   ${kleur.gray(`© ${projectName} 2025`)}
   `;

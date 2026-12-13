@@ -1,6 +1,14 @@
 # frozen_string_literal: true
 
 require "fileutils"
+require "open3"
+
+def capture_git(dir, *args)
+  output, status = Open3.capture2("git", "-C", dir, *args)
+  abort "Git inspection failed at #{dir}" unless status.success?
+
+  output.strip
+end
 require "yaml"
 
 namespace :docs do
@@ -16,11 +24,17 @@ namespace :docs do
       path = doc["path"] || "docs"
       url = "https://github.com/#{doc.fetch('repo')}.git"
 
+      abort "Unexpected symlink at #{dir}" if File.symlink?("_remote") || File.symlink?(dir)
+
       if File.directory?(File.join(dir, ".git"))
+        origin = capture_git(dir, "config", "--get", "remote.origin.url")
+        abort "Unexpected Git origin at #{dir}" unless origin == url
+        status = capture_git(dir, "status", "--porcelain", "--untracked-files=all")
+        abort "Local changes found at #{dir}; move them before fetching docs" unless status.empty?
         sh "git", "-C", dir, "fetch", "--depth", "1", "origin", ref
-        sh "git", "-C", dir, "checkout", "--quiet", "--force", "FETCH_HEAD"
+        sh "git", "-C", dir, "checkout", "--quiet", "--detach", "--no-overwrite-ignore", "FETCH_HEAD"
       else
-        FileUtils.rm_rf(dir)
+        abort "Unexpected existing path at #{dir}" if File.exist?(dir)
         FileUtils.mkdir_p(File.dirname(dir))
         sh "git", "clone", "--quiet", "--depth", "1", "--filter=blob:none", "--sparse", "--branch", ref, url, dir
       end

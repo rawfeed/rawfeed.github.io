@@ -10,7 +10,7 @@ permalink: /about/
 
 {%- include data.liquid -%}
 
-[**{{ header_.title }}**](https://github.com/rawfeed) is a [GitHub](https://github.com/){:target="_blank"} organization created by {% if page.author_url %}<a href="{{ page.author_url | escape }}" target="_blank">William Canin</a>{% else %}William Canin{% endif %} dedicated to creating **open-source themes and templates** for static
+[**{{ header_.title }}**](https://github.com/rawfeed) is a [GitHub](https://github.com/){:target="_blank"} organization created by {% if page.author_url %}<a href="{{ page.author_url | escape }}" target="_blank">William C. Canin</a>{% else %}William Canin{% endif %} dedicated to creating **open-source themes and templates** for static
 site generators like [Jekyll](https://jekyllrb.com){:target="_blank"} ( in the future [11ty](https://www.11ty.dev){:target="_blank"}).
 
 Our focus is to deliver **minimalist designs**, **performance**, and **authentic experiences—no**

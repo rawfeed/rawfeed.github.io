@@ -1,31 +1,16 @@
-<div class="product-card">
-  <div class="product-card-titlebar">
-    <a href="{% if include.status == 'unreleased' and include.github_url %}{{ include.github_url }}{% else %}{{ include.url }}{% endif %}">
-      {{ include.slug }}
-    </a>
-    {% if include.version and include.version != "" %}
-      <span class="product-card-version">v{{ include.version }}</span>
-    {% elsif include.status == "unreleased" %}
-      <span class="product-card-version">Shortly!</span>
-    {% endif %}
-  </div>
-  <div class="product-card-body">
-    <a href="{% if include.status == 'unreleased' and include.github_url %}{{ include.github_url }}{% else %}{{ include.url }}{% endif %}">
-      {{ include.slug }}
-    </a>
-    {% if include.version and include.version != "" %}
-      <small>v{{ include.version }}</small>
-    {% endif %}
-    <p style="margin: 6px 0 0;">{{ include.description }}</p>
-    <div class="product-card-footer">
-      {% if include.status == "unreleased" %}
-        <a class="btn-preview" href="{{ include.github_url }}" target="_blank">Contribute</a>
-        <span style="font-size: 12px; color: #666; line-height: 2;">
-          Become a developer! Help this theme get released, contribute!
-        </span>
+<li class="project-row">
+  <h3><a href="{% if include.url %}{{ include.url | relative_url }}{% else %}{{ include.github_url }}{% endif %}">{{ include.slug }}</a></h3>
+  <div>
+    <span class="meta">{% if include.version %}v{{ include.version }}{% else %}{{ include.status }}{% endif %}</span>
+    <p>{{ include.description }}</p>
+    <div class="link-row">
+      {% if include.docs %}
+        {% assign docs = site.data.remote_docs[include.docs] %}
+        <a href="{% if docs %}{{ docs.url | relative_url }}{% else %}{{ include.github_url }}/tree/main/docs{% endif %}">Documentation</a>
+        <a href="{{ include.github_url }}">Source</a>
       {% else %}
-        <a class="btn-preview" href="{{ include.url }}">Check it out!</a>
+        <a href="{{ include.github_url }}">Contribute</a>
       {% endif %}
     </div>
   </div>
-</div>
+</li>

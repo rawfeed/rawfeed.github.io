@@ -1,64 +1,22 @@
-// author: William C. Canin
-import { deleteAsync } from "del";
+import { deleteAsync } from 'del';
 import kleur from 'kleur';
+import { fileURLToPath } from 'node:url';
 
-const jekyllCachePaths = [
-  ".jekyll-metadata",
-  ".jekyll-cache",
-  "_site",
-];
+const root = fileURLToPath(new URL('../..', import.meta.url));
+const cache = ['.jekyll-metadata', '.jekyll-cache', '.sass-cache', '_site'];
+const [mode, extra] = process.argv.slice(2);
 
-const pathsToDelete = [
-  "node_modules",
-  ".bundle-cache",
-  "package-lock.json",
-  "Gemfile.lock",
-  jekyllCachePaths,
-];
-
-
-async function cleanProject() {
-  console.log(kleur.yellow('Cleaning up project directories and files...'));
-  try {
-    const deletedPaths = await deleteAsync(pathsToDelete);
-    if (deletedPaths.length > 0) {
-      console.log(kleur.green('Items successfully removed:'));
-      deletedPaths.forEach(path => console.log(kleur.gray(`  - ${path}`)));
-    } else {
-      console.log(kleur.gray('No items to clean.'));
-    }
-  } catch (error) {
-    console.error(kleur.red('Error trying to clean project:'), error);
-    process.exit(1);
-  }
-}
-
-async function cleanJekyllCache() {
-  console.log(kleur.yellow('Cleaning Jekyll cache...'));
-  try {
-    const deletedPaths = await deleteAsync(jekyllCachePaths);
-    if (deletedPaths.length > 0) {
-      console.log(kleur.green('Items successfully removed:'));
-      deletedPaths.forEach(path => console.log(kleur.gray(`  - ${path}`)));
-    } else {
-      console.log(kleur.gray('No items to clean.'));
-    }
-  } catch (error) {
-    console.error(kleur.red('Error trying to clean project:'), error);
-    process.exit(1);
-  }
-}
-
-const args = process.argv.slice(2);
-
-if (args.includes('--cache')) {
-  await cleanJekyllCache();
-} else if (args.includes('--all')) {
-  await cleanProject();
+if (extra !== undefined || !['--cache', '--all'].includes(mode)) {
+  console.error('Usage: node tools/scripts/clean.mjs --cache | --all');
+  process.exitCode = 1;
 } else {
-  console.log(kleur.red('Missing argument.'));
-  console.log(kleur.yellow('Use one of:'));
-  console.log(kleur.gray('  --all   → clean full project'));
-  console.log(kleur.gray('  --cache → clean only Jekyll cache'));
-  process.exit(1);
+  const paths = mode === '--all' ? [...cache, 'node_modules', '.bundle-cache'] : cache;
+  try {
+    const removed = await deleteAsync(paths, { cwd: root });
+    console.log(kleur.green(removed.length ? 'Removed generated files:' : 'No generated files to clean.'));
+    for (const path of removed) console.log(path);
+  } catch (error) {
+    console.error(kleur.red('Jekyll cleanup failed:'), error.message);
+    process.exitCode = 1;
+  }
 }

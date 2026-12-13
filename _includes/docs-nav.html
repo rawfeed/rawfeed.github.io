@@ -8,13 +8,13 @@
   <div class="sidebar-box">
     <div class="sidebar-title">{{ docs.title }}</div>
     <ul>
-      <li><a href="{{ docs.home.url | relative_url }}" class="sidebar-link{% if page.url == docs.home.url %} active{% endif %}">{{ docs.home.title }}</a></li>
+      <li><a href="{{ docs.home.url | relative_url }}" class="sidebar-link{% if page.url == docs.home.url %} active{% endif %}"{% if page.url == docs.home.url %} aria-current="page"{% endif %}>{{ docs.home.title }}</a></li>
     </ul>
     {%- for section in docs.sections %}
       {%- if section.title %}
         <div class="docs-nav-section">
           {%- if section.url -%}
-            <a href="{{ section.url | relative_url }}" class="{% if page.url == section.url %}active{% endif %}">{{ section.title }}</a>
+            <a href="{{ section.url | relative_url }}" class="{% if page.url == section.url %}active{% endif %}"{% if page.url == section.url %} aria-current="page"{% endif %}>{{ section.title }}</a>
           {%- else -%}
             {{ section.title }}
           {%- endif -%}
@@ -22,7 +22,7 @@
       {%- endif %}
       <ul>
         {%- for item in section.pages %}
-          <li><a href="{{ item.url | relative_url }}" class="sidebar-link{% if page.url == item.url %} active{% endif %}">{{ item.title }}</a></li>
+          <li><a href="{{ item.url | relative_url }}" class="sidebar-link{% if page.url == item.url %} active{% endif %}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
         {%- endfor %}
       </ul>
     {%- endfor %}

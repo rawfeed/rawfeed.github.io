@@ -34,3 +34,21 @@ a missing folder fail the build instead (CI does this).
 - `.github/workflows/jekyll.yml` deploys `main` to GitHub Pages. It runs on pushes to `main`, on the
   `docs-updated` event sent by rawfeed-jekyll or rawfeed-astro, once a day, and on demand. It checks out both documentation folders before the build.
 - Each project can send the `docs-updated` event with its `SITE_DISPATCH_TOKEN` secret, which must be allowed to write to this repository.
+
+## Install RAWFeed Astro locally
+
+Run the independent Astro installer with Bash, Git, npm, and Node.js 22.23.4 or newer:
+
+~~~bash
+./setup.sh                           # creates ./rawfeed-astro
+./setup.sh ~/Projects/rawfeed-astro
+./setup.sh --github ~/Projects/rawfeed-astro
+cd ~/Projects/rawfeed-astro
+npm run serve                        # http://localhost:4321
+~~~
+
+The installer clones the committed HEAD of the sibling checkout when present.
+On its own or with the --github option, it clones from the official GitHub
+repository. An existing RAWFeed Astro checkout is reused with its local changes
+intact. The installer runs npm ci, which requires the project's lockfile and
+recreates node_modules. Set NO_COLOR to disable terminal colors.

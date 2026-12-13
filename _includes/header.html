@@ -1,22 +1,26 @@
 {%- include data.liquid -%}
-
-<header class="retro-header">
-  <div class="retro-header-inner">
-    <a href="{{ home_url }}" class="logo" id="logo">
-      <span class="brace">{</span
-      ><span class="letter visible">r</span
-      ><span class="letter">a</span
-      ><span class="letter">w</span
-      ><span class="letter visible">f</span
-      ><span class="letter">e</span
-      ><span class="letter">e</span
-      ><span class="letter">d</span
-      ><span class="brace">}</span
-      ><span class="cursor"></span>
+<header class="wrap site-header">
+  <div class="masthead">
+    <a class="site-mark" href="{{ home_url }}" aria-label="RAWFeed home">
+      <span aria-hidden="true">
+        <svg class="r" viewBox="154 261 253 245"><path fill-rule="evenodd" d="M154 261H344L392 307V380L351 418L407 479V506H344L264 423H223V506H154ZM223 319V367H322V319Z"/></svg>
+        <svg class="a" viewBox="420 272 230 234"><path fill-rule="evenodd" d="M420 330L474 272H595L650 330V506H583V437H486V506H420ZM486 331V381H583V331Z"/></svg>
+        <svg class="w" viewBox="638 270 376 235"><path d="M638 272H708L754 402L802 272H851L900 405L950 271H986L1014 299L940 504H868L827 401L788 504H721Z"/></svg>
+        <svg class="f" viewBox="992 180 321 325"><path d="M992 243L1055 180H1313V243H1088L1038 293ZM1024 367L1098 293H1249V357H1131L1094 391V505H1024Z"/></svg>
+        <svg class="ee1" viewBox="1243 336 183 169"><path fill-rule="evenodd" d="M1243 380L1289 336H1386L1426 376V436H1302V456H1419V504H1279L1243 468ZM1302 380V404H1368V380Z"/></svg>
+        <svg class="ee2" viewBox="1243 336 183 169"><path fill-rule="evenodd" d="M1243 380L1289 336H1386L1426 376V436H1302V456H1419V504H1279L1243 468ZM1302 380V404H1368V380Z"/></svg>
+        <svg class="d" viewBox="1634 256 197 250"><path fill-rule="evenodd" d="M1763 256H1831V466L1790 505H1674L1634 466V377L1682 332H1763ZM1697 384V454H1767V384Z"/></svg>
+        <span class="dot"></span>
+      </span>
     </a>
+    <p>{{ options.tagline }}</p>
   </div>
+  <nav class="menu" aria-label="Main menu">
+    {% for link in options.footer.company %}
+      {% unless link.url == '/blog/' and blog_.enable == false %}
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.name }}</a>
+      {% endunless %}
+    {% endfor %}
+    <a href="{{ options.github.url }}">GitHub</a>
+  </nav>
 </header>
-
-<div class="retro-banner-bar">
-  <marquee behavior="scroll" direction="left" scrollamount="5">{{ options.title }} — {{ options.tagline }}</marquee>
-</div>

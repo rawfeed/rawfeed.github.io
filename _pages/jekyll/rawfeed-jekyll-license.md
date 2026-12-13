@@ -8,7 +8,7 @@ permalink: /rawfeed-jekyll/license/
 
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Copyright (c) 2026 `{rawfeed} <https://rawfeed.github.io>`
+Copyright (c) 2026 `{RAWFeed} <https://rawfeed.github.io>`
 
 This theme is licensed under the Creative Commons Attribution 4.0 International License.
 
@@ -27,4 +27,4 @@ No additional restrictions — You may not apply legal terms or technological me
 
 ---
 
-"Theme developed by [{rawfeed}](https://rawfeed.github.io) — Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"
+"Theme developed by [{RAWFeed}](https://rawfeed.github.io) — Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)"

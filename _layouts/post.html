@@ -1,25 +1,20 @@
-{%- include data.liquid -%}
-
-<!DOCTYPE html>
-<html id="top" lang="{{ default_.lang | default: 'en-US' }}" data-theme="light">
-<head>
-  {% include head.html %}
-</head>
-<body>
-  <div class="retro-wrapper">
-    {% include header.html %}
-    <div class="retro-body">
-      <div class="row g-0">
-        <div class="col-md-3 sidebar-col">
-          {% include sidebar.html %}
-        </div>
-        <div class="col-md-9 retro-main">
-          <div class="content">{{ content }}</div>
-        </div>
-      </div>
-    </div>
-    {% include footer.html %}
-  </div>
-  <script src="{{ '/assets/js/scripts.js' | relative_url }}"></script>
-</body>
-</html>
+---
+layout: default
+---
+<article class="prose">
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+      {% assign author = page.author.name | default: page.author | default: site.data.options.author.name %}
+      · {{ author | escape }}
+    </p>
+  </header>
+  {{ content }}
+  {% include post-tags.html tags=page.tags %}
+  <nav class="pager" aria-label="Posts">
+    <a href="{{ '/blog/' | relative_url }}">All posts</a>
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev">{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next">{{ page.next.title | escape }}</a>{% endif %}
+  </nav>
+</article>

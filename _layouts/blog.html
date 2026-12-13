@@ -1,25 +1,30 @@
-{%- include data.liquid -%}
-
-<!DOCTYPE html>
-<html id="top" lang="{{ default_.lang | default: 'en-US' }}" data-theme="light">
-<head>
-  {% include head.html %}
-</head>
-<body>
-  <div class="retro-wrapper">
-    {% include header.html %}
-    <div class="retro-body">
-      <div class="row g-0">
-        <div class="col-md-3 sidebar-col">
-          {% include sidebar.html %}
+---
+layout: default
+---
+<h1>{{ page.title | escape }}</h1>
+{{ content }}
+{% if page.blog_posts.size > 0 %}
+  <ul class="blog-list">
+    {% for post in page.blog_posts %}
+      <li class="blog-row">
+        <time class="meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+        <div>
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          {% if post.description %}<p class="meta">{{ post.description | strip_html | escape }}</p>{% endif %}
+          {% include post-tags.html tags=post.tags %}
         </div>
-        <div class="col-md-9 retro-main">
-          <div class="content">{{ content }}</div>
-        </div>
-      </div>
-    </div>
-    {% include footer.html %}
-  </div>
-  <script src="{{ '/assets/js/scripts.js' | relative_url }}"></script>
-</body>
-</html>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No posts yet.</p>
+{% endif %}
+{% assign pager = page.blog_pager %}
+{% if pager.total > 1 %}
+  <nav class="pager" aria-label="Blog pages">
+    {% if pager.previous %}<a href="{{ pager.previous | relative_url }}" rel="prev">Previous</a>{% endif %}
+    <span>Page {{ pager.number }} of {{ pager.total }}</span>
+    {% if pager.next %}<a href="{{ pager.next | relative_url }}" rel="next">Next</a>{% endif %}
+  </nav>
+{% endif %}
+<p><a href="{{ '/feed.xml' | relative_url }}">Atom feed</a></p>

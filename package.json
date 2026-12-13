@@ -7,7 +7,7 @@
     "install": "echo 'wait...' && bundle install",
     "jekyll:build": "cross-env JEKYLL_ENV=production bundle exec jekyll build",
     "build": "node tools/scripts/build.mjs",
-    "jekyll:serve": "JEKYLL_ENV=development; echo JEKYLL_ENV=$JEKYLL_ENV; bundle exec jekyll serve --host 127.0.0.1 --port 4000 --livereload",
+    "jekyll:serve": "cross-env JEKYLL_ENV=development bundle exec jekyll serve --host 127.0.0.1 --port 4000 --livereload",
     "serve": "npm run jekyll:serve",
     "docs:fetch": "bundle exec rake docs:fetch",
     "clean:all": "node tools/scripts/clean.mjs --all",

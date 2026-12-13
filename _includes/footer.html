@@ -1,36 +1,9 @@
 {%- include data.liquid -%}
-
-<footer class="retro-footer">
-  <div class="container">
-    <div class="row py-3">
-      <div class="col-md-4 retro-footer-col">
-        <h5>{{ options.title }}</h5>
-        <p>{{ options.tagline }}</p>
-        <p>Made with ❤️ by {% if site.data.author_url %}<a href="{{ site.data.author_url | escape }}" target="_blank">{{ options.author.name }}</a>{% else %}{{ options.author.name }}{% endif %}</p>
-      </div>
-      <div class="col-md-2 retro-footer-col">
-        <h5>Company</h5>
-        {% for link in options.footer.company %}
-          <p><a href="{{ link.url }}">{{ link.name }}</a></p>
-        {% endfor %}
-      </div>
-      <div class="col-md-2 retro-footer-col">
-        <h5>Projects</h5>
-        {% for link in options.footer.projects %}
-          <p><a href="{{ link.url }}">{{ link.name }}</a></p>
-        {% endfor %}
-      </div>
-      <div class="col-md-2 retro-footer-col">
-        <h5>Community</h5>
-        {% for link in options.footer.community %}
-          <p><a href="{{ link.url }}" target="_blank">{{ link.name }}</a></p>
-        {% endfor %}
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-12 text-center retro-footer-bottom">
-        &copy; {{ options.footer.copyright.since }}—2026 {{ options.footer.copyright.title }}. All rights reserved.
-      </div>
-    </div>
-  </div>
+<footer class="wrap site-footer">
+  <nav aria-label="Project links">
+    {% for link in options.footer.projects %}
+      <a href="{{ link.url | relative_url }}">{{ link.name }}</a>
+    {% endfor %}
+  </nav>
+  <p>&copy; {{ options.footer.copyright.since }}–{{ site.time | date: '%Y' }} {{ options.title }} · Made by {% if site.data.author_url %}<a href="{{ site.data.author_url | escape }}">{{ options.author.name }}</a>{% else %}{{ options.author.name }}{% endif %} · <a href="#top">Back to top</a></p>
 </footer>
