@@ -20,3 +20,11 @@ _config.yml.bak
 *.gem
 
 /rawfeed-astro/
+
+# Local environment and editor caches
+/.ruby-lsp/
+/.env
+/.env.*
+!/.env.example
+*.log
+.DS_Store

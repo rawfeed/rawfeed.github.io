@@ -8,14 +8,14 @@ permalink: /pt-br/rawfeed-astro/
 
 Tema de código aberto e site estático construído com Astro, com visual inspirado em terminais.
 
-[Documentação](/rawfeed-astro/docs/) · [Código no GitHub](https://github.com/rawfeed/rawfeed-astro) · [Baixar instalador](/setup.sh)
+[Documentação]({% assign doc_url = '/rawfeed-astro/docs/' %}{{ site.data.translations[doc_url] | default: doc_url | relative_url }}) · [Código no GitHub](https://github.com/rawfeed/rawfeed-astro) · [Baixar instalador](/install/rawfeed-astro.sh)
 
 ## Início rápido
 
 Com Git, npm e Node.js 22.23.4 ou superior instalados, execute:
 
 ```bash
-./setup.sh
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"
 cd rawfeed-astro
 npm run serve
 ```

@@ -32,6 +32,7 @@ require "pathname"
 module RemoteDocs
   INDEX_NAMES = %w[README.md index.md].freeze
   PREFIX = /\A\d+[-_]/
+  HEADING_IDS = /<h([1-6])\b[^>]*\bid="([^"]+)"[^>]*>/
   EXTERNAL = %r{\A(?:[a-z][a-z0-9+.-]*:|#|/)}i
 
   # A file copied as-is from the docs folder (images, etc.).
@@ -61,17 +62,21 @@ module RemoteDocs
 
     def generate(site)
       Array(site.config["remote_docs"]).each do |config|
-        Collection.new(site, config).build
+        source = Collection.new(site, config)
+        next unless source.build
+
+        Collection.new(site, config, source: source).build
       end
     end
   end
 
   class Collection
-    attr_reader :site, :config
+    attr_reader :site, :config, :root, :by_rel
 
-    def initialize(site, config)
+    def initialize(site, config, source: nil)
       @site = site
       @config = config
+      @source = source
       @warnings = []
     end
 
@@ -82,6 +87,7 @@ module RemoteDocs
     def base_url
       url = config["url"] || "/#{id}/"
       url = "/#{url}" unless url.start_with?("/")
+      url = "/pt-br#{url}" if @source
       url.end_with?("/") ? url : "#{url}/"
     end
 
@@ -94,11 +100,15 @@ module RemoteDocs
     end
 
     def build
-      root = resolve_root
+      @root = @source ? File.join(site.source, "docs", "pt-br", id) : resolve_root
+      return false if @source && !File.directory?(root)
       return missing! unless root
 
-      @root = root
-      @entries = Dir.glob("**/*.md", base: root).sort.map { |rel| read_entry(rel) }
+      files = Dir.glob("**/*.md", base: root).sort
+      files.select! { |rel| @source.by_rel.key?(rel) } if @source
+      return false if @source && files.empty?
+
+      @entries = files.map { |rel| read_entry(rel) }
       @by_rel = @entries.to_h { |e| [e[:rel], e] }
       @assets = {}
 
@@ -108,9 +118,20 @@ module RemoteDocs
       end
       @assets.each { |rel, url| site.static_files << Asset.new(site, File.join(root, rel), url) }
 
-      (site.data["remote_docs"] ||= {})[id] = navigation
+      key = @source ? "#{id}:pt-br" : id
+      (site.data["remote_docs"] ||= {})[key] = navigation
       @warnings.uniq.each { |w| Jekyll.logger.warn "RemoteDocs:", w }
       Jekyll.logger.info "RemoteDocs:", "#{id}: #{@entries.size} pages from #{root}"
+      true
+    end
+
+    def resolve_reference(target, entry)
+      previous = @assets.dup
+      url = resolve(target, entry)
+      (@assets.keys - previous.keys).each do |rel|
+        site.static_files << Asset.new(site, File.join(root, rel), @assets.fetch(rel))
+      end
+      url
     end
 
     private
@@ -131,6 +152,7 @@ module RemoteDocs
       raise Jekyll::Errors::FatalException, "RemoteDocs: #{message}" if ENV["REMOTE_DOCS_STRICT"] == "true"
 
       Jekyll.logger.warn "RemoteDocs:", message
+      false
     end
 
     # -- entries --------------------------------------------------------------------------------
@@ -206,11 +228,11 @@ module RemoteDocs
 
       {
         "id" => id,
-        "title" => config["title"] || id,
+        "title" => @source ? "Documentação do #{id}" : (config["title"] || id),
         "url" => base_url,
         "repo" => config["repo"],
         "ref" => ref,
-        "home" => home ? link(home) : { "title" => config["title"] || id, "url" => base_url },
+        "home" => home ? link(home) : { "title" => @source ? "Documentação do #{id}" : (config["title"] || id), "url" => base_url },
         "sections" => sections
       }
     end
@@ -230,13 +252,23 @@ module RemoteDocs
       page.data["description"] ||= summary(entry[:body])
       page.data["permalink"] = entry[:url]
       page.data["render_with_liquid"] = false
-      page.data["remote_docs"] = id
+      page.data["remote_docs"] = @source ? "#{id}:pt-br" : id
+      page.data["lang"] = @source ? "pt-BR" : "en-US"
+      if @source
+        converter = site.find_converter_instance(Jekyll::Converters::Markdown)
+        original = @source.by_rel.fetch(entry[:rel]).fetch(:body)
+        page.data["docs_source_headings"] = converter.convert(original).scan(HEADING_IDS)
+      end
       page.data["docs_file"] = entry[:rel]
       page.data["prev"] = link(prev_entry)
       page.data["next"] = link(next_entry)
       if config["repo"]
         file = "#{repo_path}/#{entry[:rel]}"
-        page.data["edit_url"] = "https://github.com/#{config['repo']}/edit/#{ref}/#{file}"
+        if @source
+          page.data["edit_url"] = "https://github.com/rawfeed/rawfeed.github.io/edit/main/docs/pt-br/#{id}/#{entry[:rel]}"
+        else
+          page.data["edit_url"] = "https://github.com/#{config['repo']}/edit/#{ref}/#{file}"
+        end
         page.data["source_url"] = "https://github.com/#{config['repo']}/blob/#{ref}/#{file}"
       end
       page
@@ -307,8 +339,31 @@ module RemoteDocs
         return "#{base_url}#{rel}#{anchor}"
       end
 
+      return @source.resolve_reference(target, entry) if @source
+
       @warnings << "#{entry[:rel]}: broken link '#{target}'"
       target
+    end
+  end
+end
+
+# Preserve fragment links copied from the English documentation.
+Jekyll::Hooks.register :pages, :post_convert do |page|
+  source = page.data["docs_source_headings"]
+  next unless source
+
+  translated = page.content.scan(RemoteDocs::HEADING_IDS)
+  next unless source.map(&:first) == translated.map(&:first)
+
+  used = translated.map(&:last)
+  index = 0
+  page.content = page.content.gsub(RemoteDocs::HEADING_IDS) do |heading|
+    original = source.fetch(index).last
+    index += 1
+    if used.include?(original)
+      heading
+    else
+      %(<span id="#{original}"></span>#{heading})
     end
   end
 end

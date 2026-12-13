@@ -5,7 +5,7 @@ url: "https://rawfeed.github.io"
 baseurl: ""
 
 # Documentation rendered from other repositories (see _plugins/remote_docs.rb).
-# CI checks the docs out into _remote/<id>/ before the build; locally run `npm run docs:fetch`
+# CI syncs docs into _remote/<id>/ before the build; locally run `bundle exec rawfeed doc --all`
 # or point the "env" variable to a local docs folder.
 remote_docs:
   - id: rawfeed-jekyll
@@ -57,6 +57,7 @@ exclude:
   - package-lock.json
   - package.json
   - README.md
+  - DEVELOPMENT.md
   - Rakefile
   - docs
   - CODE_OF_CONDUCT.md

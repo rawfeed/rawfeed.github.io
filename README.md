@@ -2,6 +2,8 @@
 
 Source of [rawfeed.github.io](https://rawfeed.github.io).
 
+See [Development](DEVELOPMENT.md) for local setup and documentation translation.
+
 ## Documentation pages
 
 The rawfeed-jekyll and rawfeed-astro documentation (`/rawfeed-jekyll/docs/` and `/rawfeed-astro/docs/`) are not stored in this repository. The build reads them from their respective repositories, as configured in the `remote_docs` section of `_config.yml`. See `_plugins/remote_docs.rb` for how Markdown is turned into pages.
@@ -13,13 +15,14 @@ To change the documentation, edit `docs/` in the corresponding project and open 
 Either fetch the current copy from GitHub:
 
 ```sh
-npm run docs:fetch          # clones docs/ into _remote/rawfeed-jekyll
-npm run serve               # http://localhost:4000/rawfeed-jekyll/docs/
+bundle exec rawfeed doc --rawfeed-astro
+bundle exec rawfeed doc --rawfeed-jekyll
+npm run serve
 ```
 
-The fetch task retrieves every repository in `remote_docs`, including rawfeed-astro. Set `RAWFEED_ASTRO_DOCS=../rawfeed-astro/docs` to preview local Astro documentation while editing.
+Use `bundle exec rawfeed doc --all` or `npm run docs:fetch` to sync both projects. The documentation cache is stored in `_remote/`. Set `RAWFEED_ASTRO_DOCS=../rawfeed-astro/docs` to preview local Astro documentation while editing.
 
-or point the build to a local checkout of `rawfeed-jekyll` (useful while you edit the docs):
+You can also point the build to a local checkout of `rawfeed-jekyll` (useful while you edit the docs):
 
 ```sh
 RAWFEED_JEKYLL_DOCS=../rawfeed-jekyll/docs npm run serve
@@ -35,20 +38,27 @@ a missing folder fail the build instead (CI does this).
   `docs-updated` event sent by rawfeed-jekyll or rawfeed-astro, once a day, and on demand. It checks out both documentation folders before the build.
 - Each project can send the `docs-updated` event with its `SITE_DISPATCH_TOKEN` secret, which must be allowed to write to this repository.
 
-## Install RAWFeed Astro locally
+## Install a project
 
-Run the independent Astro installer with Bash, Git, npm, and Node.js 22.23.4 or newer:
+Run one of these commands from the directory where you want to create the project.
 
-~~~bash
-./setup.sh                           # creates ./rawfeed-astro
-./setup.sh ~/Projects/rawfeed-astro
-./setup.sh --github ~/Projects/rawfeed-astro
-cd ~/Projects/rawfeed-astro
-npm run serve                        # http://localhost:4321
-~~~
+```sh
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)"
+```
 
-The installer clones the committed HEAD of the sibling checkout when present.
-On its own or with the --github option, it clones from the official GitHub
-repository. An existing RAWFeed Astro checkout is reused with its local changes
-intact. The installer runs npm ci, which requires the project's lockfile and
-recreates node_modules. Set NO_COLOR to disable terminal colors.
+Astro requires Git, npm and Node.js 22.23.4 or newer. The installer defaults to
+`./rawfeed-astro` and runs `npm ci`. Use `npm run serve` inside the project to
+open the preview at `http://localhost:4321`.
+
+The Jekyll installer asks for a destination and offers local or Docker mode.
+Local mode uses Git, Ruby 3.0 or newer, Bundler, Node.js and npm. Docker mode uses
+Git and Docker Compose. Start the preview with `npm run serve` or
+`docker compose up` and open `http://localhost:4000`.
+
+To set the destination or skip the prompts, pass arguments after `--`.
+
+```sh
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)" -- "./my Astro site"
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)" -- --docker "./my Jekyll site"
+```

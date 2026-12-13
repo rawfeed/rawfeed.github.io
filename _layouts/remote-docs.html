@@ -8,10 +8,10 @@ layout: default
       <a href="{{ docs.url | relative_url }}">{{ docs.title }}</a>
       {%- if page.edit_url %}
       <span class="docs-topbar-links">
-        <a href="#docs-navigation">Contents</a> &middot;
-        <a href="{{ page.source_url }}" target="_blank" rel="noopener">view source</a>
+        <a href="#docs-navigation">{% if page.lang == 'pt-BR' %}Sumário{% else %}Contents{% endif %}</a> &middot;
+        <a href="{{ page.source_url }}" target="_blank" rel="noopener">{% if page.lang == 'pt-BR' %}ver original{% else %}view source{% endif %}</a>
         &middot;
-        <a href="{{ page.edit_url }}" target="_blank" rel="noopener">edit on GitHub</a>
+        <a href="{{ page.edit_url }}" target="_blank" rel="noopener">{% if page.lang == 'pt-BR' %}editar no GitHub{% else %}edit on GitHub{% endif %}</a>
       </span>
       {%- endif %}
     </div>
@@ -20,7 +20,7 @@ layout: default
       {{ content }}
     </article>
 
-    <nav class="docs-pager" aria-label="Documentation pages">
+    <nav class="docs-pager" aria-label="{% if page.lang == 'pt-BR' %}Páginas da documentação{% else %}Documentation pages{% endif %}">
       {%- if page.prev %}
         <a class="btn-preview docs-pager-prev" href="{{ page.prev.url | relative_url }}">&larr; {{ page.prev.title }}</a>
       {%- endif %}
@@ -31,7 +31,7 @@ layout: default
 
     {%- if page.edit_url %}
     <p class="docs-edit">
-      Found a mistake? <a href="{{ page.edit_url }}" target="_blank" rel="noopener">Edit this page on GitHub</a>.
+      {% if page.lang == 'pt-BR' %}Encontrou um erro?{% else %}Found a mistake?{% endif %} <a href="{{ page.edit_url }}" target="_blank" rel="noopener">{% if page.lang == 'pt-BR' %}Edite esta página no GitHub{% else %}Edit this page on GitHub{% endif %}</a>.
     </p>
     {%- endif %}
   </div>

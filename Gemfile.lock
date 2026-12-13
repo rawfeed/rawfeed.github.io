@@ -1,3 +1,8 @@
+PATH
+  remote: tools/site-cli
+  specs:
+    rawfeed-site-cli (0.1.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -152,7 +157,6 @@ PLATFORMS
   riscv64-linux-android
   riscv64-linux-gnu
   riscv64-linux-musl
-  ruby
   x86-linux-gnu
   x86-linux-musl
   x86_64-darwin
@@ -166,6 +170,7 @@ DEPENDENCIES
   jekyll-feed (~> 0.17.0)
   jekyll-sitemap (~> 1.4)
   logger (~> 1.4)
+  rawfeed-site-cli!
   tzinfo (~> 1.2)
   tzinfo-data
   wdm (~> 0.1.1)

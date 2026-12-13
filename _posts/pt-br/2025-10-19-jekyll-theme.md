@@ -24,4 +24,4 @@ O pacote Ruby `rawfeed` inclui uma CLI para criar e manter o site. O projeto ini
  npm run serve
 ```
 
-Acesse a [documentação de instalação](/rawfeed-jekyll/docs/user-guide/installation/) para requisitos, opções e implantação. O tema também oferece busca, paginação, sumário flutuante, gráficos e suporte a comentários.
+Acesse a [documentação de instalação]({% assign doc_url = '/rawfeed-jekyll/docs/user-guide/installation/' %}{{ site.data.translations[doc_url] | default: doc_url | relative_url }}) para requisitos, opções e implantação. O tema também oferece busca, paginação, sumário flutuante, gráficos e suporte a comentários.

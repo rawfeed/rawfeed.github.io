@@ -1,0 +1,33 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/site_docs"
+
+usage = <<~HELP
+  Usage:
+    bundle exec rawfeed doc --rawfeed-astro | --rawfeed-jekyll | --all
+    bundle exec rawfeed ai -a AGENT --models
+    bundle exec rawfeed posts:translate -a AGENT -p PROJECT
+HELP
+
+case ARGV.first
+when "ai"
+  require_relative "../lib/agent_models"
+  AgentModels.run(ARGV.drop(1))
+  exit
+when "posts:translate"
+  require_relative "../lib/docs_translation"
+  DocsTranslation.run(ARGV.drop(1))
+  exit
+end
+
+case ARGV
+when ["--help"], ["doc", "--help"]
+  puts usage
+when ["doc", "--all"]
+  SiteDocs.fetch
+when ["doc", "--rawfeed-astro"], ["doc", "--rawfeed-jekyll"]
+  SiteDocs.fetch(ARGV.last.delete_prefix("--"))
+else
+  abort usage
+end

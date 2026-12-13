@@ -1,0 +1,92 @@
+# Developing rawfeed.github.io
+
+The website is a Jekyll site. Use Git, Ruby 3.3 or newer, Bundler (see
+`Gemfile.lock`), and Node.js 20 or newer with npm. The public project installers
+have their own requirements.
+
+```sh
+bundle install
+npm ci
+bundle exec rawfeed doc --all
+npm run serve
+```
+
+Open http://localhost:4000. To build and minify the production output in
+`_site/`, run `REMOTE_DOCS_STRICT=true npm run build`.
+
+## Common commands
+
+| Command | When to use it |
+| --- | --- |
+| `npm run serve` | Preview the site locally with live reload. |
+| `npm run build` | Generate and minify the production site in `_site/`. |
+| `npm run docs:fetch` | Download or refresh the English documentation for both projects. This is also available as `bundle exec rake docs:fetch`. |
+| `npm run clean:cache` | Clear Jekyll's output and caches. |
+| `npm run clean:all` | Clear Jekyll's output and caches and remove installed dependencies. Run `npm ci` to reinstall them. |
+| `npm run help` | Show the npm command menu. |
+| `npm run rake:tasks` | List the available Rake tasks. |
+
+## Documentation
+
+`bundle exec rawfeed doc --rawfeed-astro` and
+`bundle exec rawfeed doc --rawfeed-jekyll` fetch the English documentation from
+the repositories and refs configured in `_config.yml`. The generated cache
+stores only `_remote/<project>/docs/`. Edit the English originals in their
+upstream repositories. To preview unpublished source changes, set
+`RAWFEED_ASTRO_DOCS` or `RAWFEED_JEKYLL_DOCS` to a local documentation directory.
+
+## Translation
+
+Install and authenticate one of the supported agent CLIs (Codex, Claude Code,
+or OpenCode) on your machine. Fetch the project docs, then run:
+
+```sh
+bundle exec rawfeed posts:translate --agent codex --project rawfeed-astro
+bundle exec rawfeed posts:translate -a claude -p rawfeed-jekyll -m haiku -e high
+bundle exec rawfeed posts:translate --help
+```
+
+| Option | Purpose |
+| --- | --- |
+| `-a`, `--agent` | Required. Choose `codex`, `claude`, or `opencode`. |
+| `-p`, `--project` | Required. Choose `rawfeed-astro` or `rawfeed-jekyll`. The command translates that project's documentation. |
+| `-m`, `--model` | Select a model available to the chosen agent. |
+| `-e`, `--effort` | Choose `low`, `medium`, or `high` with Codex or Claude. For OpenCode, omit this option. |
+| `--force` | Regenerate existing translations for the selected project. Review the resulting diff before committing. |
+
+### Find a model
+
+```sh
+bundle exec rawfeed ai -a codex --models
+bundle exec rawfeed ai -a claude --models
+bundle exec rawfeed ai --agent opencode --models
+bundle exec rawfeed ai --help
+```
+
+Copy a model identifier from the output and pass it to `posts:translate --model`
+with the same agent. Codex and OpenCode query their installed CLIs. OpenCode uses
+`provider/model` identifiers from its configured providers. Claude Code prints
+common aliases. Run `/model` in an interactive Claude Code session to see the
+models available to your account.
+
+### Regenerate translations
+
+Omit the model and effort options to use the agent's defaults. For example, to
+regenerate the Jekyll translations with a different model or effort:
+
+```sh
+bundle exec rawfeed posts:translate -a claude -p rawfeed-jekyll -m haiku -e medium --force
+```
+
+The command sends the English Markdown and the [translation skill](tools/skills/docs-translation/SKILL.md)
+to the selected agent. It saves Brazilian Portuguese Markdown under
+`docs/pt-br/<project>/` and skips existing files by default. Review the translated
+text, code blocks, and links before committing. Preview the result with
+`npm run serve` and open `/pt-br/<project>/docs/`. The site matches translations
+by their original Markdown paths.
+
+## Deployment
+
+GitHub Actions syncs the English docs and builds the site on pushes to main,
+documentation dispatch events, the daily schedule, and manual runs.
+It publishes the checked-in translations without invoking an AI agent.

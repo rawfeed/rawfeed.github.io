@@ -69,6 +69,9 @@ async function main() {
     console.log(kleur.blue('Running the Jekyll build...'));
     await execa('npm', ['run', 'jekyll:build'], { stdio: 'inherit' });
     console.log(kleur.green('Jekyll build complete'));
+    // Upstream Jekyll docs still reference this installer URL.
+    await fs.mkdir(`${buildDir}/rawfeed-jekyll`, { recursive: true });
+    await fs.copyFile(`${buildDir}/install/rawfeed-jekyll.sh`, `${buildDir}/rawfeed-jekyll/setup.sh`);
 
     // Perform minification in parallel
     await Promise.all([

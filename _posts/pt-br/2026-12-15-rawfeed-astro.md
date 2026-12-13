@@ -17,4 +17,4 @@ O weblog inclui tags e paginação. O build pode gerar feeds e sitemap, enquanto
 
 ## Comece
 
-Com Node.js 22.23.4 ou superior instalado, execute `./setup.sh`, entre na pasta do projeto e rode `npm run serve`. O servidor local fica disponível na porta 4321. Consulte a [documentação](/rawfeed-astro/docs/) ou o [repositório no GitHub](https://github.com/rawfeed/rawfeed-astro).
+Com Node.js 22.23.4 ou superior instalado, execute `sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"`, entre na pasta do projeto e rode `npm run serve`. O servidor local fica disponível na porta 4321. Consulte a [documentação]({% assign doc_url = '/rawfeed-astro/docs/' %}{{ site.data.translations[doc_url] | default: doc_url | relative_url }}) ou o [repositório no GitHub](https://github.com/rawfeed/rawfeed-astro).

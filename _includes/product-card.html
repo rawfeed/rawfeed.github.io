@@ -6,7 +6,11 @@
     <div class="link-row">
       {% if include.docs %}
         {% assign docs = site.data.remote_docs[include.docs] %}
-        <a href="{% if docs %}{{ docs.url | relative_url }}{% else %}{{ include.github_url }}/tree/main/docs{% endif %}">Documentation</a>
+        {% if page.lang == 'pt-BR' %}
+          {% assign localized_key = include.docs | append: ':pt-br' %}
+          {% assign docs = site.data.remote_docs[localized_key] | default: docs %}
+        {% endif %}
+        <a href="{% if docs %}{{ docs.url | relative_url }}{% else %}{{ include.github_url }}/tree/main/docs{% endif %}">{% if page.lang == 'pt-BR' %}Documentação{% else %}Documentation{% endif %}</a>
         <a href="{{ include.github_url }}">Source</a>
       {% else %}
         <a href="{{ include.github_url }}">Contribute</a>

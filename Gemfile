@@ -18,3 +18,5 @@ end
 
 # Performance-booster for watching directories on Windows
 gem "wdm", "~> 0.1.1", :platforms => [:windows]
+
+gem "rawfeed-site-cli", path: "tools/site-cli", require: false

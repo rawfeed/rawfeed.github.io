@@ -25,7 +25,7 @@ permalink: /rawfeed-jekyll/
 ## One-line installation (recommended)
 
 ```sh
-sh -c "$(curl -fsSL https://rawfeed.github.io/rawfeed-jekyll/setup.sh)"
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)"
 ```
 
 The script asks whether to run the site locally or with Docker, and the name of the site folder. It checks the

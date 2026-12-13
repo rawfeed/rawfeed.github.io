@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - main
-  # rebuild when the rawfeed-jekyll docs change (sent by rawfeed-jekyll/.github/workflows/docs.yml)
+  # rebuild when either project sends a documentation update
   repository_dispatch:
     types: [docs-updated]
   # daily rebuild, so the remote docs are never far behind
@@ -26,23 +26,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Documentation rendered by _plugins/remote_docs.rb (not stored in this repository)
-      - name: Checkout rawfeed-jekyll docs
-        uses: actions/checkout@v4
-        with:
-          repository: rawfeed/rawfeed-jekyll
-          ref: main
-          path: _remote/rawfeed-jekyll
-          sparse-checkout: docs
-
-      - name: Checkout rawfeed-astro docs
-        uses: actions/checkout@v4
-        with:
-          repository: rawfeed/rawfeed-astro
-          ref: main
-          path: _remote/rawfeed-astro
-          sparse-checkout: docs
-
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -55,9 +38,10 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: |
-          bundle install
-          npm install
+        run: npm ci
+
+      - name: Sync project documentation
+        run: bundle exec rawfeed doc --all
 
       - name: Build site
         env:
@@ -65,9 +49,14 @@ jobs:
         run: |
           npm run build
 
-      - name: Copy setup.sh to _site/rawfeed-jekyll
+      - name: Verify installers and documentation
         run: |
-          cp tools/scripts/setup.sh _site/rawfeed-jekyll/setup.sh
+          for project in rawfeed-astro rawfeed-jekyll; do
+            sh -n "install/$project.sh"
+            test -s "_site/$project/docs/index.html"
+            cmp "install/$project.sh" "_site/install/$project.sh"
+          done
+          cmp install/rawfeed-jekyll.sh _site/rawfeed-jekyll/setup.sh
 
       - name: Deploy GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
