@@ -75,7 +75,7 @@ a:hover { text-decoration-thickness: .14em; }
   position: relative;
   overflow: clip;
   font-size: min(32px, (100vw - 48px) / 17.5);
-  width: 5.16em;
+  width: 5.23em;
   height: 3.26em;
   transition: width var(--slide);
 
@@ -87,8 +87,9 @@ a:hover { text-decoration-thickness: .14em; }
     transition: left var(--slide), opacity .3s;
   }
 
-  .r { left: 0; width: 2.53em; height: 2.45em; }
-  .f { left: 1.95em; width: 3.21em; height: 3.25em; }
+  .r, .f { height: 3.25em; }
+  .r { left: 0; width: 2.53em; }
+  .f { left: 1.95em; width: 3.21em; }
   .a { left: 2.66em; width: 2.30em; height: 2.34em; }
   .w { left: 4.84em; width: 3.76em; height: 2.35em; }
   .ee1, .ee2 { width: 1.83em; height: 1.69em; }
