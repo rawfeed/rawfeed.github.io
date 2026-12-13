@@ -1,4 +1,4 @@
-title: "{RAWFeed}"
+title: "RAWFeed"
 tagline: "RAWFeed — Raw by design. Built for developers."
 
 author:
@@ -111,6 +111,7 @@ footer:
     - { name: "RAWFeed-jekyll", url: "/rawfeed-jekyll/" }
     - { name: "RAWFeed-11ty", url: "https://github.com/rawfeed/rawfeed-11ty" }
     - { name: "RAWFeed-astro", url: "/rawfeed-astro/" }
+    - { name: "RAWFeed-hugo", url: "/rawfeed-hugo/" }
   community:
     - { name: "GitHub", url: "https://github.com/rawfeed" }
   copyright:

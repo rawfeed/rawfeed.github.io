@@ -51,7 +51,7 @@ jobs:
 
       - name: Verify installers and documentation
         run: |
-          for project in rawfeed-astro rawfeed-jekyll; do
+          for project in rawfeed-astro rawfeed-hugo rawfeed-jekyll; do
             sh -n "install/$project.sh"
             test -s "_site/$project/docs/index.html"
             cmp "install/$project.sh" "_site/install/$project.sh"

@@ -6,7 +6,7 @@ See [Development](DEVELOPMENT.md) for local setup and documentation translation.
 
 ## Documentation pages
 
-The rawfeed-jekyll and rawfeed-astro documentation (`/rawfeed-jekyll/docs/` and `/rawfeed-astro/docs/`) are not stored in this repository. The build reads them from their respective repositories, as configured in the `remote_docs` section of `_config.yml`. See `_plugins/remote_docs.rb` for how Markdown is turned into pages.
+The rawfeed-jekyll, rawfeed-astro and rawfeed-hugo documentation (`/rawfeed-jekyll/docs/` and `/rawfeed-astro/docs/`) are not stored in this repository. The build reads them from their respective repositories, as configured in the `remote_docs` section of `_config.yml`. See `_plugins/remote_docs.rb` for how Markdown is turned into pages.
 
 To change the documentation, edit `docs/` in the corresponding project and open a pull request there. The site rebuilds after the change reaches `main`.
 
@@ -16,11 +16,12 @@ Either fetch the current copy from GitHub:
 
 ```sh
 bundle exec rawfeed doc --rawfeed-astro
+bundle exec rawfeed doc --rawfeed-hugo
 bundle exec rawfeed doc --rawfeed-jekyll
 npm run serve
 ```
 
-Use `bundle exec rawfeed doc --all` or `npm run docs:fetch` to sync both projects. The documentation cache is stored in `_remote/`. Set `RAWFEED_ASTRO_DOCS=../rawfeed-astro/docs` to preview local Astro documentation while editing.
+Use `bundle exec rawfeed doc --all` or `npm run docs:fetch` to sync all three projects. The documentation cache is stored in `_remote/`. Set `RAWFEED_ASTRO_DOCS=../rawfeed-astro/docs` to preview local Astro documentation while editing.
 
 You can also point the build to a local checkout of `rawfeed-jekyll` (useful while you edit the docs):
 
@@ -35,7 +36,7 @@ a missing folder fail the build instead (CI does this).
 
 - `npm run build` builds the site into `_site/`. Use `JEKYLL_ENV=production` for the production build.
 - `.github/workflows/jekyll.yml` deploys `main` to GitHub Pages. It runs on pushes to `main`, on the
-  `docs-updated` event sent by rawfeed-jekyll or rawfeed-astro, once a day, and on demand. It checks out both documentation folders before the build.
+  `docs-updated` event sent by rawfeed-jekyll, rawfeed-astro or rawfeed-hugo, once a day, and on demand. It checks out both documentation folders before the build.
 - Each project can send the `docs-updated` event with its `SITE_DISPATCH_TOKEN` secret, which must be allowed to write to this repository.
 
 ## Install a project

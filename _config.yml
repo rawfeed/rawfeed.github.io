@@ -25,6 +25,15 @@ remote_docs:
     env: RAWFEED_ASTRO_DOCS
     sections: [user-guide, developer-guide]
 
+  - id: rawfeed-hugo
+    title: "rawfeed-hugo docs"
+    repo: rawfeed/rawfeed-hugo
+    ref: main
+    path: docs
+    url: /rawfeed-hugo/docs/
+    env: RAWFEED_HUGO_DOCS
+    sections: [user-guide, developer-guide]
+
 # ---------- CAUTION!!! DO NOT move from here unless you REALLY know what you are doing. -----------
 
 theme: null

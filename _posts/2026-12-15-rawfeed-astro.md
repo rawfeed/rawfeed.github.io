@@ -15,12 +15,11 @@ The weblog supports tags and pagination. The site can generate feeds and a sitem
 
 ## Get started
 
-With Node.js 22.23.4 or newer and npm installed, clone the project and start the development server.
+With Git, curl, Node.js 22.23.4 or newer and npm installed, run the installer and start the development server.
 
 ```sh
-git clone https://github.com/rawfeed/rawfeed-astro.git
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"
 cd rawfeed-astro
-npm ci
 npm run serve
 ```
 

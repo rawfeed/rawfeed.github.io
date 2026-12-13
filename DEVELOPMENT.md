@@ -28,19 +28,23 @@ Open http://localhost:4000. To build and minify the production output in
 
 ## Documentation
 
-`bundle exec rawfeed doc --rawfeed-astro` and
-`bundle exec rawfeed doc --rawfeed-jekyll` fetch the English documentation from
+`bundle exec rawfeed doc --all` fetches the English documentation for every
+configured project. Use `--rawfeed-astro`, `--rawfeed-hugo` or
+`--rawfeed-jekyll` to fetch one project from
 the repositories and refs configured in `_config.yml`. The generated cache
 stores only `_remote/<project>/docs/`. Edit the English originals in their
 upstream repositories. To preview unpublished source changes, set
-`RAWFEED_ASTRO_DOCS` or `RAWFEED_JEKYLL_DOCS` to a local documentation directory.
+`RAWFEED_ASTRO_DOCS`, `RAWFEED_HUGO_DOCS` or `RAWFEED_JEKYLL_DOCS` to a local documentation directory.
 
 ## Translation
 
 Install and authenticate one of the supported agent CLIs (Codex, Claude Code,
 or OpenCode) on your machine. Translate source posts from `_posts/` with
 `posts:translate`. Fetch the English project documentation first when using
-`docs:translate`.
+`docs:translate`. The download and translation are separate steps. Translations
+are written to `docs/pt-br/<project>/`. Existing files are skipped unless you
+pass `--force`. The command reports failed files at the end so you can rerun it
+to fill the gaps.
 
 ```sh
 bundle exec rawfeed posts:translate -a codex -m gpt-6-luna -e low
@@ -52,7 +56,7 @@ bundle exec rawfeed docs:translate --help
 | Option | Purpose |
 | --- | --- |
 | `-a`, `--agent` | Required. Choose `codex`, `claude`, or `opencode`. |
-| `-p`, `--project` | Required for `docs:translate`. Choose `rawfeed-astro` or `rawfeed-jekyll`. |
+| `-p`, `--project` | Required for `docs:translate`. Choose `rawfeed-astro`, `rawfeed-hugo` or `rawfeed-jekyll`. |
 | `-m`, `--model` | Select a model available to the chosen agent. |
 | `-e`, `--effort` | Choose `low`, `medium`, or `high` with Codex or Claude. For OpenCode, omit this option. |
 | `--force` | Regenerate existing translations for the selected project. Review the resulting diff before committing. |

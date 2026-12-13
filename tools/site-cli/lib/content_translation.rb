@@ -14,7 +14,9 @@ module ContentTranslation
   SKILL = File.join(SiteDocs::ROOT, "tools/skills/docs-translation/SKILL.md")
   FRONT_MATTER = /\A---[ \t]*\r?\n(.*?)^---[ \t]*\r?\n/m
   FENCES = /^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ 	]*$/m
-  LITERALS = /\]\(<?([^[:space:])>]+)|(`+[^`]*`+)|(\{\{.*?\}\}|\{%.*?%\})/
+  LITERALS = /\]\(<?[^[:space:])>]+|`+[^`]*`+|\{\{(?:<.*?>|%.*?%|.*?)\}\}|\{%.*?%\}/
+  PROTECTED = Regexp.union(FENCES, LITERALS)
+  class InvalidTranslation < StandardError; end
 
   module_function
 
@@ -45,14 +47,23 @@ module ContentTranslation
     end
 
     post_site = nil
+    skipped = 0
+    written = 0
+    failures = []
     files.each do |relative|
       target = File.join(destination, relative)
-      next if File.exist?(target) && !options[:force]
+      if File.exist?(target) && !options[:force]
+        skipped += 1
+        next
+      end
 
       original = File.read(File.join(source, relative), encoding: "UTF-8")
-      translated = translate(agent, original, instructions: instructions, model: options[:model], effort: options[:effort])
-      unless protected_text(original) == protected_text(translated) && same_metadata?(original, translated)
-        abort "Translation changed metadata, code, Liquid or links: #{relative}"
+      begin
+        translated = translate_document(agent, original, instructions: instructions, model: options[:model], effort: options[:effort])
+      rescue InvalidTranslation => e
+        failures << relative
+        warn "#{relative}: #{e.message}"
+        next
       end
 
       unless docs
@@ -66,7 +77,10 @@ module ContentTranslation
         File.rename(file.path, target)
       end
       puts "Translated #{target.delete_prefix("#{SiteDocs::ROOT}/")}"
+      written += 1
     end
+    puts "Translations: #{written} written, #{skipped} existing files skipped, #{failures.size} failed."
+    abort "Failed files: #{failures.join(', ')}" unless failures.empty?
   rescue OptionParser::ParseError, Psych::Exception, SystemCallError => e
     abort e.message
   end
@@ -132,6 +146,28 @@ module ContentTranslation
     [blocks, body.scan(LITERALS).flatten.compact]
   end
 
+  def translate_document(agent, original, instructions:, **options)
+    prefix = "RAWFEED_LITERAL_"
+    prefix += "_" while original.include?(prefix)
+    literals = {}
+    masked = original.gsub(PROTECTED) do |literal|
+      token = "#{prefix}#{literals.size}_END"
+      literals[token] = literal
+      token
+    end
+    instructions += "\nCopy every #{prefix}…_END placeholder verbatim, once and in the original order. Use a standalone line for a placeholder that occupies its own line."
+    translated = translate(agent, masked, instructions: instructions, **options)
+    tokens = /#{Regexp.escape(prefix)}\d+_END/
+    unless translated.scan(tokens) == literals.keys
+      raise InvalidTranslation, "Agent changed, dropped or reordered protected placeholders."
+    end
+    translated = translated.gsub(tokens, literals)
+    unless protected_text(original) == protected_text(translated) && same_metadata?(original, translated)
+      raise InvalidTranslation, "Translation changed metadata, code, templates or links."
+    end
+    translated
+  end
+
   def translate(agent, source, instructions:, model: nil, effort: nil)
     prompt = "#{instructions}\n\nSource Markdown follows:\n\n#{source}"
     Dir.mktmpdir("rawfeed-translation-") do |dir|
@@ -158,10 +194,13 @@ module ContentTranslation
         argv << "Translate the supplied Markdown."
       end
       out, err, status = Open3.capture3(*argv, stdin_data: stdin, chdir: dir)
-      abort "#{agent} failed (#{status.exitstatus}): #{err.lines.last(4).join.strip}" unless status.success?
+      unless status.success?
+        details = err.strip.empty? ? out : err
+        abort "#{agent} failed (exit #{status.exitstatus || status.termsig}): #{details.lines.last(4).join.strip}"
+      end
       out = File.read(answer) if File.file?(answer)
-      result = out.match(/^<<<RAWFEED_TRANSLATION\r?\n(.+?)^RAWFEED_TRANSLATION>>>[ \t]*\r?$/m)
-      abort "#{agent} did not return marked Markdown." unless result && !result[1].strip.empty?
+      result = out.match(/^<<<RAWFEED_TRANSLATION[ \t]*\r?\n(.+?)^RAWFEED_TRANSLATION(?:>>>)?[ \t]*\r?$/m)
+      raise InvalidTranslation, "#{agent} did not return marked Markdown." unless result && !result[1].strip.empty?
       result[1]
     end
   end
