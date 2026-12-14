@@ -1,5 +1,5 @@
 title: "RAWFeed"
-tagline: "RAWFeed — Raw by design. Built for developers."
+tagline: "Independent tools, themes, and resources for the modern web."
 
 author:
   name: "William C. Canin"
@@ -108,10 +108,10 @@ footer:
     - { name: "Blog", url: "/blog/" }
     - { name: "Contribute", url: "/contribute/" }
   projects:
-    - { name: "RAWFeed-jekyll", url: "/rawfeed-jekyll/" }
-    - { name: "RAWFeed-11ty", url: "https://github.com/rawfeed/rawfeed-11ty" }
-    - { name: "RAWFeed-astro", url: "/rawfeed-astro/" }
-    - { name: "RAWFeed-hugo", url: "/rawfeed-hugo/" }
+    - { name: "rawfeed-jekyll", url: "/rawfeed-jekyll/" }
+    - { name: "rawfeed-11ty", url: "https://github.com/rawfeed/rawfeed-11ty" }
+    - { name: "rawfeed-astro", url: "/rawfeed-astro/" }
+    - { name: "rawfeed-hugo", url: "/rawfeed-hugo/" }
   community:
     - { name: "GitHub", url: "https://github.com/rawfeed" }
   copyright:

@@ -2,7 +2,7 @@ const brandWord = /(?<![\p{L}\p{N}_])RAWFeed(?![\p{L}\p{N}_])/u;
 const brandText = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
   acceptNode(node) {
     const excluded = node.parentElement.closest(
-      '.brand-word, pre, code, kbd, samp, script, style, svg, math, form, button, select, textarea, [hidden]'
+      '.brand-word, a, pre, code, kbd, samp, script, style, svg, math, form, button, select, textarea, [hidden]'
     );
     return !excluded && brandWord.test(node.data)
       ? NodeFilter.FILTER_ACCEPT
@@ -68,10 +68,17 @@ document.querySelectorAll('.prose pre').forEach(pre => {
   pre.before(wrapper);
   wrapper.append(button, pre);
 });
-document.querySelectorAll('.theme-toggle').forEach(button => button.addEventListener('click', () => {
+document.querySelectorAll('.theme-toggle').forEach(button => {
+  const syncTheme = () => {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    button.setAttribute('aria-pressed', String(dark));
+    button.querySelector('.theme-label').textContent = dark ? 'light' : 'dark';
+  };
+  syncTheme();
+  button.addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
   try { localStorage.setItem('theme', theme); } catch {}
-  button.setAttribute('aria-pressed', String(theme === 'dark'));
-  button.querySelector('.theme-label').textContent = theme === 'dark' ? 'light' : 'dark';
-}));
+  syncTheme();
+  });
+});

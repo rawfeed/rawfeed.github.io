@@ -40,6 +40,9 @@
 }
 
 .preferences { display:flex; justify-content:flex-end; gap:1rem; font-size:.8rem; }
+.language-menu { position: relative; }
+.language-menu summary { color: var(--accent); cursor: pointer; }
+.language-options { position: absolute; right: 0; z-index: 5; display: grid; gap: .35rem; min-width: 9rem; padding: .6rem; background: var(--paper); border: 1px solid var(--border); }
 .theme-toggle { color:var(--accent); background:none; border:0; font:inherit; cursor:pointer; }
 
 *, *::before, *::after { box-sizing: border-box; }

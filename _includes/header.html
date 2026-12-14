@@ -1,13 +1,18 @@
 {%- include data.liquid -%}
 <header class="wrap site-header">
-  <div class="preferences"><a class="github-link" href="https://github.com/rawfeed" aria-label="RAWFeed on GitHub">GitHub ↗</a>{% assign translation = site.data.translations[page.url] %}
-    {% if page.lang == 'pt-BR' %}
-      <span lang="pt-BR" aria-current="true">PT</span>
-      {% if translation %}<a href="{{ translation | relative_url }}" lang="en-US" hreflang="en-US" aria-label="English">EN</a>{% endif %}
-    {% else %}
-      <span lang="en-US" aria-current="true">EN</span>
-      {% if translation %}<a href="{{ translation | relative_url }}" lang="pt-BR" hreflang="pt-BR" aria-label="Português">PT</a>{% endif %}
-    {% endif %}
+  <div class="preferences">{% assign translation = site.data.translations[page.url] %}
+    <details class="language-menu">
+      <summary aria-label="{% if page.lang == 'pt-BR' %}Idioma{% else %}Language{% endif %}">{% if page.lang == 'pt-BR' %}PT{% else %}EN{% endif %}</summary>
+      <div class="language-options">
+        {% if page.lang == 'pt-BR' %}
+          <span lang="pt-BR" aria-current="true">Português</span>
+          {% if translation %}<a href="{{ translation | relative_url }}" lang="en-US" hreflang="en-US">English</a>{% endif %}
+        {% else %}
+          <span lang="en-US" aria-current="true">English</span>
+          {% if translation %}<a href="{{ translation | relative_url }}" lang="pt-BR" hreflang="pt-BR">Português</a>{% endif %}
+        {% endif %}
+      </div>
+    </details>
     <button type="button" class="theme-toggle" aria-label="Toggle light/dark theme" aria-pressed="false">[ <span class="theme-label">dark</span> ]</button></div>
   {% assign nav_prefix = '' %}
   {% if page.lang == 'pt-BR' %}{% assign nav_prefix = '/pt-br' %}{% endif %}
