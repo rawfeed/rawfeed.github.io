@@ -4,16 +4,21 @@
 
 - Git
 - Node.js 22.23.4 ou superior
+- `curl` para executar o instalador
 - npm
 
 ## Criar um site
 
-Clone o repositório e instale as dependências:
+Execute o instalador no diretório em que deseja criar o site:
 
 ```sh
-git clone https://github.com/rawfeed/rawfeed-11ty.git my-site
-cd my-site
-npm install
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-11ty.sh)"
+```
+
+Por padrão, ele cria a pasta `rawfeed-11ty` e instala as dependências de produção. Quando terminar, entre na pasta do projeto e inicie o servidor:
+
+```sh
+cd rawfeed-11ty
 npm run serve
 ```
 

@@ -2,6 +2,7 @@
 
 ## Requisitos
 
+- Git
 - Node.js 22.23.4 ou superior
 - npm
 - `curl` para executar o instalador
@@ -10,25 +11,20 @@
 
 ## Instalar um site
 
-No diretório em que deseja criar o site, execute:
+Execute o instalador no diretório em que deseja criar o site:
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"
+```
+
+Por padrão, o instalador cria a pasta `rawfeed-astro` e instala as dependências. Ao terminar, entre na pasta do projeto e inicie o servidor de desenvolvimento:
+
+```sh
 cd rawfeed-astro
 npm run serve
 ```
 
-O instalador pergunta o destino (padrão: `rawfeed-astro`), clona o projeto, remove o histórico Git e os arquivos de desenvolvimento e instala as dependências. São necessários Git, Node.js 22.23.4 ou superior e npm. O servidor fica em `http://localhost:4321`.
-
-Informe o destino após `--` para pular a pergunta:
-
-```sh
-sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)" -- my-site
-cd my-site
-npm run serve
-```
-
-O destino não pode existir. Para desenvolver o próprio RAWFeed Astro, clone o [repositório de desenvolvimento](https://github.com/rawfeed/rawfeed-astro) e siga o [guia de desenvolvimento](../developer-guide/01-development.md).
+O servidor fica disponível em `http://localhost:4321`. O destino não pode existir. Para desenvolver o próprio RAWFeed Astro, clone o [repositório de desenvolvimento](https://github.com/rawfeed/rawfeed-astro) e siga o [guia de desenvolvimento](../developer-guide/01-development.md).
 
 ## Compilação
 

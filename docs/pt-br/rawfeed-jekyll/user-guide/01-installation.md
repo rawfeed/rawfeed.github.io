@@ -7,6 +7,7 @@ Crie um site RAWFeed Jekyll e execute-o localmente com Ruby e Node.js ou em um c
 | Ferramenta | Versão | Comando de verificação |
 | --- | --- | --- |
 | Git | 2 ou superior | `git --version` |
+| curl | versão atual | `curl --version` |
 | Ruby | 3.0.0 ou superior | `ruby -v` |
 | RubyGems | 3.0 ou superior | `gem -v` |
 | Bundler | 2.0 ou superior | `bundler -v` |
@@ -16,45 +17,24 @@ Crie um site RAWFeed Jekyll e execute-o localmente com Ruby e Node.js ou em um c
 
 No modo Docker, você só precisa de Git, Docker e Compose no computador. O contêiner inclui Ruby, Bundler, Node.js e ImageMagick. Na instalação local, ImageMagick é necessário para otimizar imagens de produção com `rawfeed minify`.
 
-## Opção 1: instalador interativo
+## Instalar um site
 
-No diretório em que deseja criar o site, execute:
+No diretório em que deseja criar o site, execute o instalador:
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)"
 ```
 
-Escolha o modo local ou Docker e informe um destino. O padrão é `my-site`. O instalador verifica os requisitos, clona o projeto inicial e prepara as dependências. Se o destino já existir, escolha outro.
+Escolha o modo local ou Docker e informe um destino. O padrão é `my-site`. O instalador verifica os requisitos, cria o site sem o histórico Git do projeto inicial e prepara as dependências. O destino não pode existir.
 
-Para pular as perguntas, informe o modo e o destino após `--`:
-
-```sh
-sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)" -- --local my-site
-sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)" -- --docker my-site
-```
-
-## Opção 2: instalação manual local
+Quando o instalador terminar, entre na pasta do projeto e execute o comando correspondente ao modo escolhido:
 
 ```sh
-git clone --depth=1 https://github.com/rawfeed/rawfeed-jekyll-starter.git "my-site"
 cd my-site
-rm -rf .git
-npm install
 npm run serve
 ```
 
-`npm install` chama `bundle install` por meio do script do projeto inicial. Consulte a [CLI](02-cli.md) para conhecer os outros comandos.
-
-## Opção 3: instalação manual com Docker
-
-```sh
-git clone --depth=1 https://github.com/rawfeed/rawfeed-jekyll-starter.git "my-site"
-cd my-site
-rm -rf .git
-docker compose up --build
-```
-
-O serviço Compose se chama `jekyll`. Ao alterar dependências Ruby ou npm, reconstrua a imagem.
+No modo Docker, execute `docker compose up` em vez de `npm run serve`. O site fica disponível em `http://localhost:4000`.
 
 ### Comandos úteis do Docker
 
@@ -67,7 +47,7 @@ docker compose down
 
 Use `docker compose down -v` se também quiser remover os volumes do projeto.
 
-## Opção 4: instalar pela gem
+## Instalar pela gem
 
 ```sh
 gem install rawfeed
