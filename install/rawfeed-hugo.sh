@@ -1,4 +1,6 @@
 #!/bin/sh
+# Author: William C. Canin
+
 set -eu
 
 repo=https://github.com/rawfeed/rawfeed-hugo.git
@@ -60,4 +62,4 @@ cd "$destination"
 rm -rf .git .github docs tests DEVELOPMENT.md || fail 'Could not remove development files.'
 [ -f package-lock.json ] || fail 'package-lock.json is required.'
 npm ci --omit=dev || fail 'npm ci failed.'
-printf '\nRAWFeed Hugo is ready in %s\nRun npm run serve there, then open http://localhost:4321.\n' "$destination"
+printf '\nRAWFeed Hugo is ready.\n\nNext steps:\n  cd \"%s\"\n  npm run serve\n\nOpen http://localhost:4321.\n' "$destination"

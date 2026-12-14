@@ -1,4 +1,6 @@
 #!/bin/sh
+# Author: William C. Canin
+
 set -eu
 
 repo=https://github.com/rawfeed/rawfeed-jekyll-starter.git
@@ -63,4 +65,4 @@ else
   serve='npm run serve'
 fi
 
-printf '\nRAWFeed Jekyll is ready in %s\nRun %s there, then open http://localhost:4000.\n' "$destination" "$serve"
+printf '\nRAWFeed Jekyll is ready.\n\nNext steps:\n  cd \"%s\"\n  %s\n\nOpen http://localhost:4000.\n' "$destination" "$serve"
