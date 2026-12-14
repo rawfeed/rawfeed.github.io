@@ -1,1 +1,114 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://rawfeed.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://rawfeed.github.io/" rel="alternate" type="text/html" /><updated>2026-12-13T21:16:47+00:00</updated><id>https://rawfeed.github.io/feed.xml</id><entry><title type="html">Jekyll Theme new version 0.2.0</title><link href="https://rawfeed.github.io/blog/jekyll-theme/" rel="alternate" type="text/html" title="Jekyll Theme new version 0.2.0" /><published>2025-10-19T00:00:00+00:00</published><updated>2025-10-19T00:00:00+00:00</updated><id>https://rawfeed.github.io/blog/jekyll-theme</id><content type="html" xml:base="https://rawfeed.github.io/blog/jekyll-theme/"><![CDATA[<p>Velit qui eiusmod irure qui cillum Lorem consectetur mollit.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[New version]]></summary></entry></feed>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://rawfeed.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://rawfeed.github.io/" rel="alternate" type="text/html" /><updated>2026-12-14T12:15:30+00:00</updated><id>https://rawfeed.github.io/feed.xml</id><entry><title type="html">Introducing RAWFeed Astro</title><link href="https://rawfeed.github.io/blog/rawfeed-astro/" rel="alternate" type="text/html" title="Introducing RAWFeed Astro" /><published>2026-12-15T00:00:00+00:00</published><updated>2026-12-15T00:00:00+00:00</updated><id>https://rawfeed.github.io/blog/rawfeed-astro</id><content type="html" xml:base="https://rawfeed.github.io/blog/rawfeed-astro/"><![CDATA[<p>RAWFeed Astro brings the RAWFeed design and publishing workflow to Astro. It gives developer blogs, personal sites, and portfolios a starting point with a terminal-inspired home page, a weblog, and a flexible static build.</p>
+
+<h2 id="a-publishing-workflow-built-around-files">A publishing workflow built around files</h2>
+
+<p>Write the home page in <code class="language-plaintext highlighter-rouge">index.md</code>, keep drafts in <code class="language-plaintext highlighter-rouge">_drafts/</code>, and publish articles from <code class="language-plaintext highlighter-rouge">_posts/</code>. Standalone pages and image-led Pixels entries live in their own collections. Markdown and YAML front matter carry the content and metadata, while <code class="language-plaintext highlighter-rouge">_config/</code> holds settings for appearance, languages, and integrations.</p>
+
+<p>The weblog supports tags and pagination. The site can generate feeds and a sitemap, and the CLI can prepare additional languages with separate files for their content and interface text. Production builds minify the output and generate WebP and AVIF alternatives for JPEG and PNG images.</p>
+
+<h2 id="get-started">Get started</h2>
+
+<p>With Git, curl, Node.js 22.23.4 or newer and npm installed, run the installer and start the development server.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>sh <span class="nt">-c</span> <span class="s2">"</span><span class="si">$(</span>curl <span class="nt">-fsSL</span> https://rawfeed.github.io/install/rawfeed-astro.sh<span class="si">)</span><span class="s2">"</span>
+<span class="nb">cd </span>rawfeed-astro
+npm run serve
+</code></pre></div></div>
+
+<p>Open <a href="http://localhost:4321">localhost:4321</a>. Run <code class="language-plaintext highlighter-rouge">npm run rawfeed -- create:draft</code> to start an article or <code class="language-plaintext highlighter-rouge">npm run rawfeed -- lang:add es</code> to prepare a Spanish language version. When you are ready to deploy, <code class="language-plaintext highlighter-rouge">npm run build</code> writes the static site to <code class="language-plaintext highlighter-rouge">dist/</code>. Run <code class="language-plaintext highlighter-rouge">npm run preview</code> to review that build locally and <code class="language-plaintext highlighter-rouge">npm run rawfeed -- doctor --all</code> to check the output and site configuration.</p>
+
+<p>Read the <a href="/rawfeed-astro/docs/user-guide/installation/">installation guide</a>, browse the <a href="/rawfeed-astro/docs/user-guide/commands/">CLI commands</a>, or explore the <a href="https://github.com/rawfeed/rawfeed-astro">source on GitHub</a>.</p>]]></content><author><name></name></author><category term="astro" /><category term="releases" /><summary type="html"><![CDATA[A static site starter for Astro with terminal-inspired layouts, Markdown publishing, multilingual content, and a CLI for everyday maintenance.]]></summary></entry><entry xml:lang="pt-BR"><title type="html">Conheça o RAWFeed Astro</title><link href="https://rawfeed.github.io/pt-br/blog/rawfeed-astro/" rel="alternate" type="text/html" title="Conheça o RAWFeed Astro" /><published>2026-12-15T00:00:00+00:00</published><updated>2026-12-15T00:00:00+00:00</updated><id>https://rawfeed.github.io/pt-br/blog/rawfeed-astro</id><content type="html" xml:base="https://rawfeed.github.io/pt-br/blog/rawfeed-astro/"><![CDATA[<p>O RAWFeed Astro leva a identidade visual e o fluxo de publicação RAWFeed para o Astro, oferecendo uma base para blogs, sites pessoais e portfólios estáticos.</p>
+
+<h2 id="publicação-baseada-em-arquivos">Publicação baseada em arquivos</h2>
+
+<p>Escreva a página inicial em <code class="language-plaintext highlighter-rouge">index.md</code>, mantenha rascunhos em <code class="language-plaintext highlighter-rouge">_drafts/</code> e publique artigos em <code class="language-plaintext highlighter-rouge">_posts/</code>. Páginas e entradas visuais Pixels ficam em coleções próprias. Markdown e YAML guardam conteúdo e metadados; <code class="language-plaintext highlighter-rouge">_config/</code> organiza aparência, idiomas e integrações.</p>
+
+<p>O weblog inclui tags e paginação. O build pode gerar feeds e sitemap, enquanto a CLI ajuda a preparar idiomas e executar tarefas de manutenção. A compilação de produção minifica os arquivos e cria alternativas WebP e AVIF para imagens compatíveis.</p>
+
+<h2 id="comece">Comece</h2>
+
+<p>Com Node.js 22.23.4 ou superior instalado, execute <code class="language-plaintext highlighter-rouge">sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"</code>, entre na pasta do projeto e rode <code class="language-plaintext highlighter-rouge">npm run serve</code>. O servidor local fica disponível na porta 4321. Consulte a <a href="/pt-br/rawfeed-astro/docs/">documentação</a> ou o <a href="https://github.com/rawfeed/rawfeed-astro">repositório no GitHub</a>.</p>]]></content><author><name></name></author><category term="astro" /><category term="releases" /><summary type="html"><![CDATA[Tema Astro com layouts de terminal, publicação Markdown, idiomas e CLI.]]></summary></entry><entry><title type="html">Introducing RAWFeed Hugo</title><link href="https://rawfeed.github.io/blog/rawfeed-hugo/" rel="alternate" type="text/html" title="Introducing RAWFeed Hugo" /><published>2026-12-13T00:00:00+00:00</published><updated>2026-12-13T00:00:00+00:00</updated><id>https://rawfeed.github.io/blog/rawfeed-hugo</id><content type="html" xml:base="https://rawfeed.github.io/blog/rawfeed-hugo/"><![CDATA[<p>RAWFeed Hugo brings the RAWFeed design to Hugo for blogs, personal sites and portfolios. It includes a terminal-style home page, a blog with search, tags and feeds, and a Pixels gallery.</p>
+
+<p>Write content in <code class="language-plaintext highlighter-rouge">content/</code> and configure the site in <code class="language-plaintext highlighter-rouge">config/_default/</code>. The CLI supports content creation, translations and maintenance. Production builds generate static files in <code class="language-plaintext highlighter-rouge">public/</code> and optimize images.</p>
+
+<p>Install Git, curl, Node.js 22.23.4 or newer, npm, Hugo Extended 0.172.0 or newer and standalone Dart Sass 1.109.0 or newer. Then run:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>sh <span class="nt">-c</span> <span class="s2">"</span><span class="si">$(</span>curl <span class="nt">-fsSL</span> https://rawfeed.github.io/install/rawfeed-hugo.sh<span class="si">)</span><span class="s2">"</span>
+<span class="nb">cd </span>rawfeed-hugo
+npm run serve
+</code></pre></div></div>
+
+<p>Open <a href="http://localhost:4321">localhost:4321</a>. Read the <a href="/rawfeed-hugo/docs/">documentation</a> or explore the <a href="https://github.com/rawfeed/rawfeed-hugo">source</a>.</p>]]></content><author><name></name></author><category term="hugo" /><category term="releases" /><summary type="html"><![CDATA[A Hugo site with terminal-inspired design, Markdown publishing, and a CLI.]]></summary></entry><entry xml:lang="pt-BR"><title type="html">Conheça o RAWFeed Hugo</title><link href="https://rawfeed.github.io/pt-br/blog/rawfeed-hugo/" rel="alternate" type="text/html" title="Conheça o RAWFeed Hugo" /><published>2026-12-13T00:00:00+00:00</published><updated>2026-12-13T00:00:00+00:00</updated><id>https://rawfeed.github.io/pt-br/blog/rawfeed-hugo</id><content type="html" xml:base="https://rawfeed.github.io/pt-br/blog/rawfeed-hugo/"><![CDATA[<p>O RAWFeed Hugo leva a identidade visual RAWFeed ao Hugo para blogs, sites pessoais e portfólios. Ele inclui página inicial com visual de terminal, blog com busca, tags e feeds, além da galeria Pixels.</p>
+
+<p>Escreva conteúdo em <code class="language-plaintext highlighter-rouge">content/</code> e configure o site em <code class="language-plaintext highlighter-rouge">config/_default/</code>. A CLI ajuda a criar conteúdo, traduzir e realizar tarefas de manutenção. O build gera arquivos estáticos em <code class="language-plaintext highlighter-rouge">public/</code> e otimiza imagens.</p>
+
+<p>Instale Git, curl, Node.js 22.23.4 ou superior, npm, Hugo Extended 0.172.0 ou superior e Dart Sass 1.109.0 ou superior. Execute:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>sh <span class="nt">-c</span> <span class="s2">"</span><span class="si">$(</span>curl <span class="nt">-fsSL</span> https://rawfeed.github.io/install/rawfeed-hugo.sh<span class="si">)</span><span class="s2">"</span>
+<span class="nb">cd </span>rawfeed-hugo
+npm run serve
+</code></pre></div></div>
+
+<p>Acesse <a href="http://localhost:4321">localhost:4321</a>, consulte a <a href="/pt-br/rawfeed-hugo/docs/">documentação</a> ou o <a href="https://github.com/rawfeed/rawfeed-hugo">código-fonte</a>.</p>]]></content><author><name></name></author><category term="hugo" /><category term="releases" /><summary type="html"><![CDATA[Site Hugo com visual de terminal, publicação Markdown e CLI.]]></summary></entry><entry><title type="html">Announcing RAWFeed Eleventy</title><link href="https://rawfeed.github.io/blog/rawfeed-eleventy/" rel="alternate" type="text/html" title="Announcing RAWFeed Eleventy" /><published>2026-10-07T00:00:00+00:00</published><updated>2026-10-07T00:00:00+00:00</updated><id>https://rawfeed.github.io/blog/rawfeed-eleventy</id><content type="html" xml:base="https://rawfeed.github.io/blog/rawfeed-eleventy/"><![CDATA[<p>RAWFeed Eleventy is a planned static site starter for authors who want the RAWFeed publishing experience in an Eleventy project. It is designed around the same ideas as RAWFeed Jekyll and RAWFeed Astro: content stored in files, layouts inspired by terminals, and static output that can be hosted on a wide range of platforms.</p>
+
+<h2 id="what-we-plan-to-build">What we plan to build</h2>
+
+<ul>
+  <li>A starter with a terminal-inspired home page, a weblog with tags and an archive, and standalone pages for content such as a portfolio or résumé.</li>
+  <li>Markdown posts with front matter, a draft workflow, and a Pixels collection for short, image-led entries.</li>
+  <li>Shared layouts and site settings for navigation, site metadata, and feeds.</li>
+  <li>An npm workflow for local preview and production builds. The goal is for <code class="language-plaintext highlighter-rouge">npm run serve</code> and <code class="language-plaintext highlighter-rouge">npm run build</code> to feel familiar to authors coming from the other RAWFeed projects.</li>
+</ul>
+
+<p>RAWFeed 11ty has launched as version 1.0.0. See the <a href="/rawfeed-11ty/">RAWFeed 11ty product page</a> for installation and documentation links. This announcement preserves the original plan and first-release goals.</p>
+
+<p>In the meantime, explore <a href="/rawfeed-jekyll/">RAWFeed Jekyll</a> or <a href="/rawfeed-astro/">RAWFeed Astro</a> to see the publishing workflows that inform this edition.</p>]]></content><author><name></name></author><category term="eleventy" /><category term="announcements" /><summary type="html"><![CDATA[A first look at a planned Eleventy starter for Markdown publishing and terminal-inspired static sites.]]></summary></entry><entry xml:lang="pt-BR"><title type="html">Anúncio do RAWFeed Eleventy</title><link href="https://rawfeed.github.io/pt-br/blog/rawfeed-eleventy/" rel="alternate" type="text/html" title="Anúncio do RAWFeed Eleventy" /><published>2026-10-07T00:00:00+00:00</published><updated>2026-10-07T00:00:00+00:00</updated><id>https://rawfeed.github.io/pt-br/blog/rawfeed-eleventy</id><content type="html" xml:base="https://rawfeed.github.io/pt-br/blog/rawfeed-eleventy/"><![CDATA[<p>O RAWFeed Eleventy é um projeto planejado para quem deseja a experiência de publicação RAWFeed em um site baseado em Eleventy. Ele segue os conceitos dos projetos Jekyll e Astro: conteúdo em arquivos, layouts inspirados em terminais e saída estática.</p>
+
+<h2 id="o-que-estamos-planejando">O que estamos planejando</h2>
+
+<ul>
+  <li>Página inicial terminal, weblog com tags e arquivo, além de páginas independentes.</li>
+  <li>Publicações Markdown com metadados e fluxo de rascunhos.</li>
+  <li>Coleção Pixels para entradas curtas com imagens.</li>
+  <li>Configuração central de navegação, metadados e feeds.</li>
+  <li>Comandos npm familiares para desenvolvimento e build.</li>
+</ul>
+
+<p>A proposta é manter o conteúdo simples de editar, o resultado leve e a implantação compatível com provedores de hospedagem estática. O RAWFeed 11ty foi lançado na versão 1.0.0. Consulte a <a href="/pt-br/rawfeed-11ty/">página do produto RAWFeed 11ty</a> para ver os links de instalação e documentação. Este anúncio preserva o contexto dos planos e objetivos originais.</p>]]></content><author><name></name></author><category term="eleventy" /><category term="announcements" /><summary type="html"><![CDATA[Uma prévia do projeto Eleventy planejado para publicação Markdown e sites estáticos.]]></summary></entry><entry><title type="html">Introducing RAWFeed Jekyll</title><link href="https://rawfeed.github.io/blog/jekyll-theme/" rel="alternate" type="text/html" title="Introducing RAWFeed Jekyll" /><published>2025-10-19T00:00:00+00:00</published><updated>2025-10-19T00:00:00+00:00</updated><id>https://rawfeed.github.io/blog/jekyll-theme</id><content type="html" xml:base="https://rawfeed.github.io/blog/jekyll-theme/"><![CDATA[<p>RAWFeed Jekyll brings a terminal-inspired design and a practical publishing workflow to Jekyll. It is built for personal sites, developer blogs, and portfolios that can be deployed as static files.</p>
+
+<h2 id="from-markdown-to-a-static-site">From Markdown to a static site</h2>
+
+<p>The theme provides a terminal-style home page, a weblog, and <strong>Pixels</strong>, a separate collection for short, image-led entries. Markdown holds the content, Liquid and Sass handle presentation, and YAML controls the site configuration. The starter also provides examples for pages such as a résumé, contact, donations, and licenses, so you can begin with a layout and replace the sample content as you go.</p>
+
+<p>The theme is distributed as the <code class="language-plaintext highlighter-rouge">rawfeed</code> Ruby gem. The starter project includes npm scripts that wrap the Ruby CLI and supports a local setup or Docker Compose. The <a href="/rawfeed-jekyll/docs/user-guide/installation/">installation guide</a> lists the requirements for each option.</p>
+
+<h2 id="start-a-site-with-the-gem">Start a site with the gem</h2>
+
+<p>With Ruby 3 or newer and Bundler installed, create a site and start the development server.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gem <span class="nb">install </span>rawfeed
+rawfeed new my-site
+<span class="nb">cd </span>my-site
+bundle <span class="nb">install
+</span>bundle <span class="nb">exec </span>rawfeed serve
+</code></pre></div></div>
+
+<p>Open <a href="http://localhost:4000">localhost:4000</a>. From the site directory, <code class="language-plaintext highlighter-rouge">bundle exec rawfeed create:draft</code> starts an article, and <code class="language-plaintext highlighter-rouge">bundle exec rawfeed post:draft</code> moves a selected draft into the posts collection. When the site is ready, <code class="language-plaintext highlighter-rouge">bundle exec rawfeed build</code> writes the production files to <code class="language-plaintext highlighter-rouge">_site/</code>.</p>
+
+<p>Explore the <a href="/rawfeed-jekyll/preview/">theme preview</a>, read the <a href="/rawfeed-jekyll/docs/user-guide/cli/">CLI guide</a>, or browse the <a href="https://github.com/rawfeed/rawfeed-jekyll">source on GitHub</a>.</p>]]></content><author><name></name></author><category term="jekyll" /><category term="releases" /><summary type="html"><![CDATA[A terminal-inspired Jekyll theme with Markdown publishing, a Ruby CLI, and a starter project for local or Docker development.]]></summary></entry><entry xml:lang="pt-BR"><title type="html">Conheça o RAWFeed Jekyll</title><link href="https://rawfeed.github.io/pt-br/blog/jekyll-theme/" rel="alternate" type="text/html" title="Conheça o RAWFeed Jekyll" /><published>2025-10-19T00:00:00+00:00</published><updated>2025-10-19T00:00:00+00:00</updated><id>https://rawfeed.github.io/pt-br/blog/jekyll-theme</id><content type="html" xml:base="https://rawfeed.github.io/pt-br/blog/jekyll-theme/"><![CDATA[<p>O RAWFeed Jekyll reúne identidade visual inspirada em terminais e um fluxo de publicação prático para blogs, portfólios e sites pessoais.</p>
+
+<h2 id="conteúdo-em-markdown">Conteúdo em Markdown</h2>
+
+<p>O tema oferece página inicial, weblog, tags, arquivo, feed e coleção Pixels para publicações curtas com imagens. Liquid, Sass e YAML cuidam da apresentação e configuração. O projeto inicial inclui exemplos de currículo, contato, doações e licenças.</p>
+
+<p>O pacote Ruby <code class="language-plaintext highlighter-rouge">rawfeed</code> inclui uma CLI para criar e manter o site. O projeto inicial oferece execução local ou com Docker Compose.</p>
+
+<h2 id="comece">Comece</h2>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code> gem <span class="nb">install </span>rawfeed
+ rawfeed new meu-site
+ <span class="nb">cd </span>meu-site
+ npm run serve
+</code></pre></div></div>
+
+<p>Acesse a <a href="/pt-br/rawfeed-jekyll/docs/user-guide/installation/">documentação de instalação</a> para requisitos, opções e implantação. O tema também oferece busca, paginação, sumário flutuante, gráficos e suporte a comentários.</p>]]></content><author><name></name></author><category term="jekyll" /><category term="releases" /><summary type="html"><![CDATA[Tema Jekyll com estética de terminal, publicação Markdown e ferramentas práticas.]]></summary></entry></feed>
