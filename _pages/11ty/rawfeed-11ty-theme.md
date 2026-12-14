@@ -23,8 +23,6 @@ With Git, npm and Node.js 22.23.4 or newer installed, run:
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-11ty.sh)"
-cd rawfeed-11ty
-npm run serve
 ```
 
 Open [http://localhost:4321](http://localhost:4321). Pass a destination after `--` to install elsewhere.

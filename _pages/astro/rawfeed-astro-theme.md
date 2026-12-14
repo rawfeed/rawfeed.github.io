@@ -23,9 +23,9 @@ With Git, npm and Node.js 22.23.4 or newer installed, run:
 
 ```bash
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"
-cd rawfeed-astro
-npm run serve
 ```
+
+<small>You can download and install it [HERE](https://raw.githubusercontent.com/rawfeed/rawfeed.github.io/refs/heads/main/install/rawfeed-astro.sh), and view the code if you’d like.</small>
 
 Open [http://localhost:4321](http://localhost:4321). Pass a destination after `--` to install elsewhere.
 

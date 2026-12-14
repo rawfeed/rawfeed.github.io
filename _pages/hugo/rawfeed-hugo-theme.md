@@ -23,12 +23,11 @@ Install Git, curl, Node.js 22.23.4 or newer, npm, Hugo Extended 0.172.0 or newer
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-hugo.sh)"
-cd rawfeed-hugo
-npm run serve
 ```
 
-Open [http://localhost:4321](http://localhost:4321). Pass a destination after `--` to install elsewhere.
+<small>You can download and install it [HERE](https://raw.githubusercontent.com/rawfeed/rawfeed.github.io/refs/heads/main/install/rawfeed-hugo.sh), and view the code if you’d like.</small>
 
+Open [http://localhost:4321](http://localhost:4321). Pass a destination after `--` to install elsewhere.
 
 # Documentation
 
