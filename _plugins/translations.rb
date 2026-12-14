@@ -5,14 +5,28 @@ module Rawfeed
     priority :lowest
 
     def generate(site)
-      entries = (site.pages + site.posts.docs).to_h { |entry| [entry.url, entry] }
-      site.data["translations"] = entries.each_with_object({}) do |(url, entry), translations|
-        target = if entry.data["lang"] == "pt-BR"
-                   url.delete_prefix("/pt-br")
-                 else
-                   "/pt-br#{url}"
-                 end
-        translations[url] = target if entries.key?(target) && url != target
+      options = site.data.fetch("options")
+      primary = options.fetch("default").fetch("lang")
+      languages = options.fetch("languages")
+      groups = (site.pages + site.posts.docs).group_by do |entry|
+        lang = entry.data.fetch("lang", primary)
+        lang == primary ? entry.url : entry.url.delete_prefix("/#{lang.downcase}")
+      end
+
+      site.data["translation_links"] = {}
+      site.data["translations"] = {}
+      groups.each_value do |entries|
+        versions = entries.to_h { |entry| [entry.data.fetch("lang", primary), entry.url] }
+        entries.each do |entry|
+          lang = entry.data.fetch("lang", primary)
+          alternate = languages.keys.filter_map do |code|
+            url = versions[code]
+            { "lang" => code, "label" => languages.fetch(code), "url" => url } if code != lang && url
+          end
+          site.data["translation_links"][entry.url] = alternate
+          legacy = versions[lang == primary ? "pt-BR" : primary]
+          site.data["translations"][entry.url] = legacy if legacy && legacy != entry.url
+        end
       end
     end
   end

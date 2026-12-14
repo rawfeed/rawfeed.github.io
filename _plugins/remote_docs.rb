@@ -62,10 +62,13 @@ module RemoteDocs
 
     def generate(site)
       Array(site.config["remote_docs"]).each do |config|
-        source = Collection.new(site, config)
+        primary = site.data.fetch("options").fetch("default").fetch("lang")
+        source = Collection.new(site, config, lang: primary)
         next unless source.build
 
-        Collection.new(site, config, source: source).build
+        site.data.fetch("options").fetch("languages").each_key do |lang|
+          Collection.new(site, config, lang: lang, source: source).build unless lang == primary
+        end
       end
     end
   end
@@ -73,10 +76,11 @@ module RemoteDocs
   class Collection
     attr_reader :site, :config, :root, :by_rel
 
-    def initialize(site, config, source: nil)
+    def initialize(site, config, lang:, source: nil)
       @site = site
       @config = config
       @source = source
+      @lang = lang
       @warnings = []
     end
 
@@ -87,7 +91,7 @@ module RemoteDocs
     def base_url
       url = config["url"] || "/#{id}/"
       url = "/#{url}" unless url.start_with?("/")
-      url = "/pt-br#{url}" if @source
+      url = "/#{@lang.downcase}#{url}" if @source
       url.end_with?("/") ? url : "#{url}/"
     end
 
@@ -100,7 +104,7 @@ module RemoteDocs
     end
 
     def build
-      @root = @source ? File.join(site.source, "docs", "pt-br", id) : resolve_root
+      @root = @source ? localized_root : resolve_root
       return false if @source && !File.directory?(root)
       return missing! unless root
 
@@ -118,7 +122,7 @@ module RemoteDocs
       end
       @assets.each { |rel, url| site.static_files << Asset.new(site, File.join(root, rel), url) }
 
-      key = @source ? "#{id}:pt-br" : id
+      key = @source ? "#{id}:#{@lang.downcase}" : id
       (site.data["remote_docs"] ||= {})[key] = navigation
       @warnings.uniq.each { |w| Jekyll.logger.warn "RemoteDocs:", w }
       Jekyll.logger.info "RemoteDocs:", "#{id}: #{@entries.size} pages from #{root}"
@@ -138,7 +142,21 @@ module RemoteDocs
 
     # -- source ---------------------------------------------------------------------------------
 
+    def localized_root
+      File.join(site.source, "docs", @lang.downcase, id)
+    end
+
+    def navigation_title
+      @lang == "pt-BR" ? "Documentação do #{id}" : (config["title"] || id)
+    end
+
     def resolve_root
+      if @lang != config.fetch("lang")
+        return localized_root if File.directory?(localized_root)
+
+        return nil
+      end
+
       candidates = []
       env = config["env"]
       candidates << ENV[env] if env && ENV[env] && !ENV[env].empty?
@@ -228,11 +246,11 @@ module RemoteDocs
 
       {
         "id" => id,
-        "title" => @source ? "Documentação do #{id}" : (config["title"] || id),
+        "title" => navigation_title,
         "url" => base_url,
         "repo" => config["repo"],
         "ref" => ref,
-        "home" => home ? link(home) : { "title" => @source ? "Documentação do #{id}" : (config["title"] || id), "url" => base_url },
+        "home" => home ? link(home) : { "title" => navigation_title, "url" => base_url },
         "sections" => sections
       }
     end
@@ -252,8 +270,8 @@ module RemoteDocs
       page.data["description"] ||= summary(entry[:body])
       page.data["permalink"] = entry[:url]
       page.data["render_with_liquid"] = false
-      page.data["remote_docs"] = @source ? "#{id}:pt-br" : id
-      page.data["lang"] = @source ? "pt-BR" : "en-US"
+      page.data["remote_docs"] = @source ? "#{id}:#{@lang.downcase}" : id
+      page.data["lang"] = @lang
       if @source
         converter = site.find_converter_instance(Jekyll::Converters::Markdown)
         original = @source.by_rel.fetch(entry[:rel]).fetch(:body)
@@ -264,8 +282,8 @@ module RemoteDocs
       page.data["next"] = link(next_entry)
       if config["repo"]
         file = "#{repo_path}/#{entry[:rel]}"
-        if @source
-          page.data["edit_url"] = "https://github.com/rawfeed/rawfeed.github.io/edit/main/docs/pt-br/#{id}/#{entry[:rel]}"
+        if @source || @lang != config.fetch("lang")
+          page.data["edit_url"] = "https://github.com/rawfeed/rawfeed.github.io/edit/main/docs/#{@lang.downcase}/#{id}/#{entry[:rel]}"
         else
           page.data["edit_url"] = "https://github.com/#{config['repo']}/edit/#{ref}/#{file}"
         end

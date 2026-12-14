@@ -10,6 +10,7 @@ baseurl: ""
 remote_docs:
   - id: rawfeed-jekyll
     title: "rawfeed-jekyll docs"
+    lang: en-US
     repo: rawfeed/rawfeed-jekyll
     ref: main
     path: docs
@@ -18,6 +19,7 @@ remote_docs:
     sections: [user-guide, developer-guide] # order of the folders in the navigation
   - id: rawfeed-astro
     title: "rawfeed-astro docs"
+    lang: en-US
     repo: rawfeed/rawfeed-astro
     ref: main
     path: docs
@@ -27,6 +29,7 @@ remote_docs:
 
   - id: rawfeed-hugo
     title: "rawfeed-hugo docs"
+    lang: en-US
     repo: rawfeed/rawfeed-hugo
     ref: main
     path: docs
@@ -36,6 +39,7 @@ remote_docs:
 
   - id: rawfeed-11ty
     title: "rawfeed-11ty docs"
+    lang: en-US
     repo: rawfeed/rawfeed-11ty
     ref: main
     path: docs

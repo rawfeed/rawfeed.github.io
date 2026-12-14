@@ -14,11 +14,14 @@ module Rawfeed
       groups = tags.group_by { |tag| Jekyll::Utils.slugify(tag) }
       site.data["blog_tag_urls"] = {}
 
-      { "en-US" => "", "pt-BR" => "/pt-br" }.each do |lang, prefix|
+      options = site.data.fetch("options")
+      primary = options.fetch("default").fetch("lang")
+      options.fetch("languages").each_key do |lang|
+        prefix = lang == primary ? "" : "/#{lang.downcase}"
+        posts = site.posts.docs.reverse.select { |post| post.data.fetch("lang", primary) == lang }
         index = site.pages.find { |page| page.url == "#{prefix}/blog/" }
+        index ||= page_at(site, "#{prefix}/blog/", "Blog", lang) unless posts.empty?
         next unless index
-
-        posts = site.posts.docs.reverse.select { |post| post.data.fetch("lang", "en-US") == lang }
         paginate(site, index, posts)
         site.data["blog_tag_urls"][lang] = tags.each_with_object({}) do |tag, urls|
           tagged = posts.select { |post| post.data.fetch("tags", []).include?(tag) }
@@ -51,7 +54,7 @@ module Rawfeed
       url_for = ->(number) { number == 1 ? base : "#{base}page/#{number}/" }
       batches.each_with_index do |batch, offset|
         number = offset + 1
-        page = number == 1 ? index : page_at(site, url_for.call(number), index.data["title"], index.data.fetch("lang", "en-US"))
+        page = number == 1 ? index : page_at(site, url_for.call(number), index.data["title"], index.data.fetch("lang") { site.data.dig("options", "default", "lang") })
         page.data["blog_posts"] = batch
         page.data["blog_pager"] = {
           "number" => number,

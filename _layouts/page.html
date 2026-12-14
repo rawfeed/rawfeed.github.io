@@ -2,8 +2,9 @@
 layout: default
 ---
 {% assign docs_url = page.btn.docs.url %}
-{% if docs_url and page.lang == 'pt-BR' %}
-  {% assign docs_url = site.data.translations[docs_url] | default: docs_url %}
+{% if docs_url and page.lang %}
+  {% assign localized_docs = site.data.translation_links[docs_url] | where: 'lang', page.lang | first %}
+  {% assign docs_url = localized_docs.url | default: docs_url %}
 {% endif %}
 <article class="prose">
   {% if page.category == "product" %}

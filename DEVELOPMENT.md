@@ -41,27 +41,42 @@ the source of truth; translated pages are matched by their original Markdown pat
 ## Translation
 
 Install and authenticate one of the supported agent CLIs (Codex, Claude Code,
-or OpenCode) on your machine. Translate source posts from `_posts/` with
-`posts:translate`. Fetch the English project documentation first when using
-`docs:translate`. The download and translation are separate steps. Translations
-are written to `docs/pt-br/<project>/`. Existing files are skipped unless you
-pass `--force`. The command reports failed files at the end so you can rerun it
-to fill the gaps.
+or OpenCode) on your machine. Use `post:translate` for source posts in `_posts/`
+and `page:translate` for source pages in `_pages/`. Both commands require `-i`:
+pass `all`, a filename, or a relative path. A filename must identify exactly one
+source file. The plural aliases `posts:translate` and `pages:translate` also
+work; with those aliases, `-i` is optional and defaults to `all`.
+
+The primary language is `default.lang` in `_data/options.yml`. Translation
+targets come from the other entries in that file's `languages` map. For
+`docs:translate`, first fetch the English project documentation with
+`bundle exec rawfeed doc --<project>` (or `bundle exec rawfeed doc --all`), then
+translate the selected project. The command uses fetched documentation or a
+local override as its source only when it matches `default.lang`; otherwise,
+the source must be `docs/<lowercase-primary-locale>/<project>/`. Fetching and
+translating are separate steps.
+Documentation translations are written to `docs/<target-language>/<project>/`.
+Posts and pages are written under their corresponding language directories.
+Existing files are skipped unless you pass `--force`. The command reports
+failed files at the end so you can rerun it to fill the gaps.
 
 ```sh
-bundle exec rawfeed posts:translate -a codex -m gpt-6-luna -e low
+bundle exec rawfeed post:translate -a codex -i all -m gpt-6-luna -e low
+bundle exec rawfeed page:translate -a codex -i about.md -m gpt-6-luna -e low
 bundle exec rawfeed docs:translate -a codex -m gpt-6-luna -e low -p rawfeed-astro
-bundle exec rawfeed posts:translate --help
+bundle exec rawfeed post:translate --help
+bundle exec rawfeed page:translate --help
 bundle exec rawfeed docs:translate --help
 ```
 
 | Option | Purpose |
 | --- | --- |
 | `-a`, `--agent` | Required. Choose `codex`, `claude`, or `opencode`. |
+| `-i`, `--items` | Select `all`, a filename, or a relative path for post/page commands. Required by singular aliases; optional for plural aliases, which default to `all`. |
 | `-p`, `--project` | Required for `docs:translate`. Choose `rawfeed-astro`, `rawfeed-hugo`, `rawfeed-jekyll` or `rawfeed-11ty`. |
 | `-m`, `--model` | Select a model available to the chosen agent. |
 | `-e`, `--effort` | Choose `low`, `medium`, or `high` with Codex or Claude. For OpenCode, omit this option. |
-| `--force` | Regenerate existing translations for the selected project. Review the resulting diff before committing. |
+| `--force` | Replace existing translations for the selected files. Each translated file is written to a temporary file in its destination directory and then renamed into place, so a failed translation does not leave a partial file. Review the resulting diff before committing. |
 
 ### Find a model
 
@@ -87,13 +102,16 @@ regenerate the Jekyll translations with a different model or effort:
 bundle exec rawfeed docs:translate -a claude -p rawfeed-jekyll -m haiku -e medium --force
 ```
 
-The command sends the English Markdown and the [translation skill](tools/skills/docs-translation/SKILL.md)
-to the selected agent. Posts are saved in `_posts/pt-br/` with the same filenames
-and linked to their English posts by URL. Documentation is saved in
-`docs/pt-br/<project>/`. Both commands skip existing files by default. Review the translated
+The command sends the source Markdown and the [translation skill](tools/skills/docs-translation/SKILL.md)
+to the selected agent. Posts keep their source filenames and are linked to
+their source posts by URL. Existing page translations keep their filenames
+based on the page permalink; if basenames collide, `./name.md` selects a root
+file. Documentation keeps its source-relative Markdown paths. Commands skip
+existing files by default. Review the translated
 text, code blocks, and links before committing. Preview the result with
-`npm run serve` and open `/pt-br/blog/` or `/pt-br/<project>/docs/`. The site matches documentation translations
-by their original Markdown paths.
+`npm run serve` and open the corresponding language routes, such as
+`/<target-language>/blog/` or `/<target-language>/<project>/docs/`. The site
+matches documentation translations by their original Markdown paths.
 
 ## Deployment
 

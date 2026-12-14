@@ -25,7 +25,7 @@ permalink: /rawfeed-jekyll/
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-jekyll.sh)"
 ```
 
-<small>You can download and install it [HERE](https://raw.githubusercontent.com/rawfeed/rawfeed.github.io/refs/heads/main/install/rawfeed-jekyll.sh), and view the code if you’d like.</small>
+<small>You can view the installer script [HERE](https://raw.githubusercontent.com/rawfeed/rawfeed.github.io/refs/heads/main/install/rawfeed-jekyll.sh)</small>
 
 The script asks whether to run the site locally or with Docker, and the name of the site folder. It checks the
 prerequisites, creates the site and installs the dependencies.

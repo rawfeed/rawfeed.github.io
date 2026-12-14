@@ -1,22 +1,22 @@
 {%- include data.liquid -%}
 <header class="wrap site-header">
-  <div class="preferences">{% assign translation = site.data.translations[page.url] %}
+  {% assign locale = page.lang | default: default_.lang %}
+  <div class="preferences">
     <details class="language-menu">
-      <summary aria-label="{% if page.lang == 'pt-BR' %}Idioma{% else %}Language{% endif %}">{% if page.lang == 'pt-BR' %}PT{% else %}EN{% endif %}</summary>
+      <summary aria-label="{% if locale == 'pt-BR' %}Idioma{% else %}Language{% endif %}">{{ locale | split: '-' | first | upcase }}</summary>
       <div class="language-options">
-        {% if page.lang == 'pt-BR' %}
-          <span lang="pt-BR" aria-current="true">Português</span>
-          {% if translation %}<a href="{{ translation | relative_url }}" lang="en-US" hreflang="en-US">English</a>{% endif %}
-        {% else %}
-          <span lang="en-US" aria-current="true">English</span>
-          {% if translation %}<a href="{{ translation | relative_url }}" lang="pt-BR" hreflang="pt-BR">Português</a>{% endif %}
-        {% endif %}
+        <span lang="{{ locale }}" aria-current="true">{{ options.languages[locale] | default: locale }}</span>
+        {% for translation in site.data.translation_links[page.url] %}
+          <a href="{{ translation.url | relative_url }}" lang="{{ translation.lang }}" hreflang="{{ translation.lang }}">{{ translation.label }}</a>
+        {% endfor %}
       </div>
     </details>
     <button type="button" class="theme-toggle" aria-label="Toggle light/dark theme" aria-pressed="false">[ <span class="theme-label">dark</span> ]</button></div>
   {% assign nav_prefix = '' %}
-  {% if page.lang == 'pt-BR' %}{% assign nav_prefix = '/pt-br' %}{% endif %}
+  {% if locale != default_.lang %}{% assign nav_prefix = locale | downcase | prepend: '/' %}{% endif %}
   {% assign local_home = nav_prefix | append: '/' %}
+  {% assign localized_home = site.pages | where: 'url', local_home | first %}
+  {% unless localized_home %}{% assign local_home = '/' %}{% endunless %}
   <div class="masthead">
     <a class="site-mark" href="{{ local_home | relative_url }}" aria-label="RAWFeed home">
       <span aria-hidden="true">
@@ -39,6 +39,8 @@
     {% for link in options.footer.company %}
       {% unless link.url == '/blog/' and blog_.enable == false %}
         {% assign nav_url = link.url | prepend: nav_prefix %}
+        {% assign localized_page = site.pages | where: 'url', nav_url | first %}
+        {% unless localized_page %}{% assign nav_url = link.url %}{% endunless %}
         <a href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} aria-current="page"{% endif %}>{% if page.lang == 'pt-BR' %}{% case link.name %}{% when 'Home' %}Início{% when 'About' %}Sobre{% when 'Contribute' %}Contribua{% else %}{{ link.name }}{% endcase %}{% else %}{{ link.name }}{% endif %}</a>
       {% endunless %}
     {% endfor %}

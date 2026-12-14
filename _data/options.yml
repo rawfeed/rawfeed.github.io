@@ -64,6 +64,10 @@ default:
   lang: en-US
   # Some compatible separators: ⨟∫⦁;⬨⬖︙︰𐄛🢝
 
+languages:
+  en-US: English
+  pt-BR: Português
+
 # section: [header]
 header:
   title: "{RAWFeed}"

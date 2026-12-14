@@ -25,6 +25,8 @@ With Git, npm and Node.js 22.23.4 or newer installed, run:
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-11ty.sh)"
 ```
 
+<small>You can view the installer script [HERE](https://raw.githubusercontent.com/rawfeed/rawfeed.github.io/refs/heads/main/install/rawfeed-11ty.sh)</small>
+
 Open [http://localhost:4321](http://localhost:4321). Pass a destination after `--` to install elsewhere.
 
 # Documentation

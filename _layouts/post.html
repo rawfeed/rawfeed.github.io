@@ -12,14 +12,14 @@ layout: default
   </header>
   {{ content }}
   {% include post-tags.html tags=page.tags %}
-  {% assign locale = page.lang | default: 'en-US' %}
+  {% assign locale = page.lang | default: site.data.options.default.lang %}
   {% assign blog_url = '/blog/' %}
-  {% if locale == 'pt-BR' %}{% assign blog_url = '/pt-br/blog/' %}{% endif %}
+  {% if locale != site.data.options.default.lang %}{% assign blog_url = locale | downcase | prepend: '/' | append: '/blog/' %}{% endif %}
   {% assign local_posts = site.posts | reverse %}
   {% assign previous_post = nil %}
   {% assign found_current = false %}
   {% for post in local_posts %}
-    {% assign post_locale = post.lang | default: 'en-US' %}
+    {% assign post_locale = post.lang | default: site.data.options.default.lang %}
     {% if post_locale != locale %}{% continue %}{% endif %}
     {% if found_current %}{% assign next_post = post %}{% break %}{% endif %}
     {% if post.url == page.url %}
