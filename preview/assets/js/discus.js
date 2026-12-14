@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{if(document.getElementById("disqus_thread")){e=document,(t=e.createElement("script")).src="//.disqus.com/embed.js",t.setAttribute("data-timestamp",+new Date),(e.head||e.body).appendChild(t)}var e,t});
