@@ -14,6 +14,6 @@ RAWFeed Eleventy is a planned static site starter for authors who want the RAWFe
 - Shared layouts and site settings for navigation, site metadata, and feeds.
 - An npm workflow for local preview and production builds. The goal is for `npm run serve` and `npm run build` to feel familiar to authors coming from the other RAWFeed projects.
 
-The project is at the concept stage. The features and commands above describe the intended first release. Installation instructions will come with a usable starter.
+RAWFeed 11ty has launched as version 1.0.0. See the [RAWFeed 11ty product page]({{ '/rawfeed-11ty/' | relative_url }}) for installation and documentation links. This announcement preserves the original plan and first-release goals.
 
 In the meantime, explore [RAWFeed Jekyll]({{ '/rawfeed-jekyll/' | relative_url }}) or [RAWFeed Astro]({{ '/rawfeed-astro/' | relative_url }}) to see the publishing workflows that inform this edition.

@@ -109,7 +109,7 @@ footer:
     - { name: "Contribute", url: "/contribute/" }
   projects:
     - { name: "rawfeed-jekyll", url: "/rawfeed-jekyll/" }
-    - { name: "rawfeed-11ty", url: "https://github.com/rawfeed/rawfeed-11ty" }
+    - { name: "rawfeed-11ty", url: "/rawfeed-11ty/" }
     - { name: "rawfeed-astro", url: "/rawfeed-astro/" }
     - { name: "rawfeed-hugo", url: "/rawfeed-hugo/" }
   community:

@@ -34,6 +34,15 @@ remote_docs:
     env: RAWFEED_HUGO_DOCS
     sections: [user-guide, developer-guide]
 
+  - id: rawfeed-11ty
+    title: "rawfeed-11ty docs"
+    repo: rawfeed/rawfeed-11ty
+    ref: main
+    path: docs
+    url: /rawfeed-11ty/docs/
+    env: RAWFEED_11TY_DOCS
+    sections: [user-guide, developer-guide]
+
 # ---------- CAUTION!!! DO NOT move from here unless you REALLY know what you are doing. -----------
 
 theme: null

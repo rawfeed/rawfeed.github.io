@@ -29,12 +29,14 @@ Open http://localhost:4000. To build and minify the production output in
 ## Documentation
 
 `bundle exec rawfeed doc --all` fetches the English documentation for every
-configured project. Use `--rawfeed-astro`, `--rawfeed-hugo` or
-`--rawfeed-jekyll` to fetch one project from
+configured project. Use `--rawfeed-astro`, `--rawfeed-hugo`,
+`--rawfeed-jekyll` or `--rawfeed-11ty` to fetch one project from
 the repositories and refs configured in `_config.yml`. The generated cache
 stores only `_remote/<project>/docs/`. Edit the English originals in their
 upstream repositories. To preview unpublished source changes, set
-`RAWFEED_ASTRO_DOCS`, `RAWFEED_HUGO_DOCS` or `RAWFEED_JEKYLL_DOCS` to a local documentation directory.
+`RAWFEED_ASTRO_DOCS`, `RAWFEED_HUGO_DOCS`, `RAWFEED_JEKYLL_DOCS` or
+`RAWFEED_11TY_DOCS` to a local documentation directory. The English docs are
+the source of truth; translated pages are matched by their original Markdown paths.
 
 ## Translation
 
@@ -56,7 +58,7 @@ bundle exec rawfeed docs:translate --help
 | Option | Purpose |
 | --- | --- |
 | `-a`, `--agent` | Required. Choose `codex`, `claude`, or `opencode`. |
-| `-p`, `--project` | Required for `docs:translate`. Choose `rawfeed-astro`, `rawfeed-hugo` or `rawfeed-jekyll`. |
+| `-p`, `--project` | Required for `docs:translate`. Choose `rawfeed-astro`, `rawfeed-hugo`, `rawfeed-jekyll` or `rawfeed-11ty`. |
 | `-m`, `--model` | Select a model available to the chosen agent. |
 | `-e`, `--effort` | Choose `low`, `medium`, or `high` with Codex or Claude. For OpenCode, omit this option. |
 | `--force` | Regenerate existing translations for the selected project. Review the resulting diff before committing. |

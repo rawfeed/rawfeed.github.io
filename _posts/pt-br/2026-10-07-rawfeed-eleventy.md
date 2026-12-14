@@ -17,4 +17,4 @@ O RAWFeed Eleventy é um projeto planejado para quem deseja a experiência de pu
 - Configuração central de navegação, metadados e feeds.
 - Comandos npm familiares para desenvolvimento e build.
 
-A proposta é manter o conteúdo simples de editar, o resultado leve e a implantação compatível com provedores de hospedagem estática. O projeto ainda está planejado; acompanhe o [repositório RAWFeed no GitHub](https://github.com/rawfeed).
+A proposta é manter o conteúdo simples de editar, o resultado leve e a implantação compatível com provedores de hospedagem estática. O RAWFeed 11ty foi lançado na versão 1.0.0. Consulte a [página do produto RAWFeed 11ty]({{ '/pt-br/rawfeed-11ty/' | relative_url }}) para ver os links de instalação e documentação. Este anúncio preserva o contexto dos planos e objetivos originais.

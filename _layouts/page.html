@@ -1,6 +1,10 @@
 ---
 layout: default
 ---
+{% assign docs_url = page.btn.docs.url %}
+{% if docs_url and page.lang == 'pt-BR' %}
+  {% assign docs_url = site.data.translations[docs_url] | default: docs_url %}
+{% endif %}
 <article class="prose">
   {% if page.category == "product" %}
     <header class="product-header">
@@ -10,11 +14,8 @@ layout: default
         <p><a href="{{ page.badge.url }}"><img src="{{ page.badge.img-src }}" alt="{{ page.badge.alt }}" height="{{ page.badge.height }}"></a></p>
       {% endif %}
       <div class="link-row">
-        {% if page.btn.docs.url %}
-          <a class="btn-preview" href="{{ page.btn.docs.url | relative_url }}">{{ page.btn.docs.title | default: 'Documentation' }}</a>
-        {% endif %}
-        {% if page.btn.preview.url %}
-          <a class="btn-preview" href="{{ page.btn.preview.url }}">{{ page.btn.preview.title }}</a>
+        {% if docs_url %}
+          <a class="btn-preview" href="{{ docs_url | relative_url }}">{{ page.btn.docs.title | default: 'Documentation' }}</a>
         {% endif %}
         {% if page.src_url %}
           <a class="btn-preview" href="{{ page.src_url }}">Source on GitHub</a>
@@ -26,6 +27,10 @@ layout: default
     {% if page.banner %}
       <img src="{{ page.banner | relative_url }}" alt="{{ page.title | escape }}">
     {% endif %}
+  {% elsif docs_url %}
+    <div class="link-row">
+      <a class="btn-preview" href="{{ docs_url | relative_url }}">{{ page.btn.docs.title | default: 'Documentation' }}</a>
+    </div>
   {% endif %}
   {{ content }}
 </article>

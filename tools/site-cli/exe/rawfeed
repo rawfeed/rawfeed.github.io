@@ -5,7 +5,7 @@ require_relative "../lib/site_docs"
 
 usage = <<~HELP
   Usage:
-    bundle exec rawfeed doc --rawfeed-astro | --rawfeed-hugo | --rawfeed-jekyll | --all
+    bundle exec rawfeed doc --rawfeed-astro | --rawfeed-hugo | --rawfeed-jekyll | --rawfeed-11ty | --all
     bundle exec rawfeed ai -a AGENT --models
     bundle exec rawfeed posts:translate -a AGENT
     bundle exec rawfeed docs:translate -a AGENT -p PROJECT
@@ -27,7 +27,7 @@ when ["--help"], ["doc", "--help"]
   puts usage
 when ["doc", "--all"]
   SiteDocs.fetch
-when ["doc", "--rawfeed-astro"], ["doc", "--rawfeed-hugo"], ["doc", "--rawfeed-jekyll"]
+when ["doc", "--rawfeed-astro"], ["doc", "--rawfeed-hugo"], ["doc", "--rawfeed-jekyll"], ["doc", "--rawfeed-11ty"]
   SiteDocs.fetch(ARGV.last.delete_prefix("--"))
 else
   abort usage

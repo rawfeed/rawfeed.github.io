@@ -8,7 +8,7 @@ title: Home
     <p class="prompt" aria-hidden="true">$ cat about.txt</p>
     <h1 id="home-title">Open-source themes for static sites</h1>
     <p>RAWFeed builds simple, fast, minimal themes for Astro, Jekyll, Hugo and Eleventy.</p>
-    <a href="#projects">Browse projects</a> · <a href="{{ '/contribute/' | relative_url }}">Get involved</a>
+    <a href="#projects">Browse projects</a> · <a href="{{ '/contribute/' | relative_url }}">Get involved</a> · <a class="btn-preview" href="https://rawfeed.github.io/preview">Preview</a>
   </div>
 </section>
 
@@ -16,9 +16,9 @@ title: Home
   <h2 id="projects-title" class="list-heading">/projects</h2>
   <ul class="project-list">
     {% include product-card.html slug="rawfeed-astro" version="1.0.0" description="A minimalist Astro framework for building fast, content-driven websites." url="/rawfeed-astro/" docs="rawfeed-astro" github_url="https://github.com/rawfeed/rawfeed-astro" %}
-    {% include product-card.html slug="rawfeed-hugo" version="1.0.0" description="A raw Hugo theme and starter site for minimalists." url="/rawfeed-hugo/" docs="rawfeed-hugo" github_url="https://github.com/rawfeed/rawfeed-hugo" %}
     {% include product-card.html slug="rawfeed-jekyll" version="1.5.0" description="A minimalist Jekyll framework and CLI for building content-driven websites " url="/rawfeed-jekyll/" docs="rawfeed-jekyll" github_url="https://github.com/rawfeed/rawfeed-jekyll" %}
-    {% comment %} {% include product-card.html slug="rawfeed-11ty" status="Unreleased" description="A straightforward Eleventy theme with semantic HTML. Contributions are welcome." github_url="https://github.com/rawfeed/rawfeed-11ty" %} {% endcomment %}
+    {% include product-card.html slug="rawfeed-hugo" version="1.0.0" description="A raw Hugo theme and starter site for minimalists." url="/rawfeed-hugo/" docs="rawfeed-hugo" github_url="https://github.com/rawfeed/rawfeed-hugo" %}
+    {% include product-card.html slug="rawfeed-11ty" version="1.0.0" description="An Eleventy theme and starter for Markdown publishing." url="/rawfeed-11ty/" docs="rawfeed-11ty" github_url="https://github.com/rawfeed/rawfeed-11ty" %}
   </ul>
 </section>
 

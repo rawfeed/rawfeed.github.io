@@ -4,6 +4,10 @@ category: product
 title: rawfeed-hugo
 description: A minimalist RAWFeed site built with Hugo
 src_url: https://github.com/rawfeed/rawfeed-hugo
+btn:
+  docs:
+    title: Documentation
+    url: /rawfeed-hugo/docs/
 permalink: /rawfeed-hugo/
 ---
 

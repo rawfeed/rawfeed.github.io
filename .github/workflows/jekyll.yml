@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - main
-  # rebuild when either project sends a documentation update
+  # rebuild when a project sends a documentation update
   repository_dispatch:
     types: [docs-updated]
   # daily rebuild, so the remote docs are never far behind
@@ -51,11 +51,14 @@ jobs:
 
       - name: Verify installers and documentation
         run: |
-          for project in rawfeed-astro rawfeed-hugo rawfeed-jekyll; do
+          for project in rawfeed-astro rawfeed-hugo rawfeed-jekyll rawfeed-11ty; do
             sh -n "install/$project.sh"
             test -s "_site/$project/docs/index.html"
             cmp "install/$project.sh" "_site/install/$project.sh"
           done
+          test -s _site/rawfeed-11ty/index.html
+          test -s _site/pt-br/rawfeed-11ty/index.html
+          test -s _site/pt-br/rawfeed-11ty/docs/index.html
           cmp install/rawfeed-jekyll.sh _site/rawfeed-jekyll/setup.sh
 
       - name: Deploy GitHub Pages

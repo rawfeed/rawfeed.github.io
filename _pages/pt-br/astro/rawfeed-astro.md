@@ -2,13 +2,17 @@
 layout: page
 title: rawfeed-astro
 lang: pt-BR
+btn:
+  docs:
+    title: Documentação
+    url: /rawfeed-astro/docs/
 permalink: /pt-br/rawfeed-astro/
 ---
 # RAWFeed Astro
 
 Tema de código aberto e site estático construído com Astro, com visual inspirado em terminais.
 
-[Documentação]({% assign doc_url = '/rawfeed-astro/docs/' %}{{ site.data.translations[doc_url] | default: doc_url | relative_url }}) · [Código no GitHub](https://github.com/rawfeed/rawfeed-astro) · [Baixar instalador](/install/rawfeed-astro.sh)
+[Código no GitHub](https://github.com/rawfeed/rawfeed-astro) · [Baixar instalador](/install/rawfeed-astro.sh)
 
 ## Início rápido
 

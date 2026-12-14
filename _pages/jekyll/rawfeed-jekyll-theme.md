@@ -14,9 +14,6 @@ btn:
   docs:
     title: Documentation
     url: /rawfeed-jekyll/docs/
-  preview:
-    title: Theme Preview
-    url: https://rawfeed.github.io/rawfeed-jekyll/preview/
 permalink: /rawfeed-jekyll/
 ---
 

@@ -4,6 +4,10 @@ category: product
 title: rawfeed-astro
 description: A minimalist RAWFeed site built with Astro
 src_url: https://github.com/rawfeed/rawfeed-astro
+btn:
+  docs:
+    title: Documentation
+    url: /rawfeed-astro/docs/
 permalink: /rawfeed-astro/
 ---
 
