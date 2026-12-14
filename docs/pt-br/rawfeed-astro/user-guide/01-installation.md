@@ -2,7 +2,6 @@
 
 ## Requisitos
 
-- Git
 - Node.js 22.23.4 ou superior
 - npm
 - `curl` para executar o instalador
@@ -25,6 +24,12 @@ npm run serve
 ```
 
 O servidor fica disponível em `http://localhost:4321`. O destino não pode existir. Para desenvolver o próprio RAWFeed Astro, clone o [repositório de desenvolvimento](https://github.com/rawfeed/rawfeed-astro) e siga o [guia de desenvolvimento](../developer-guide/01-development.md).
+
+O instalador baixa um arquivo tarball de uma tag do GitHub com `curl` e o extrai com `tar`. Por padrão, usa `jq` para selecionar a tag estável `x.y.z` numericamente mais alta. Para fixar uma versão e dispensar essa detecção, passe `-v 1.0.1` ou `-v v1.0.1`. O instalador usa a tag canônica `v1.0.1`. Por exemplo:
+
+```sh
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)" -- -v 1.0.1
+```
 
 ## Compilação
 

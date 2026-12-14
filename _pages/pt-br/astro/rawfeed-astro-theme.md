@@ -20,7 +20,7 @@ Um site estático personalizável para blogs, páginas pessoais e portfólios, c
 
 ## Início rápido
 
-Com Git, npm e Node.js 22.23.4 ou mais recente instalados, execute:
+Com curl, tar, jq, npm e Node.js 22.23.4 ou mais recente instalados, execute:
 
 ```bash
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)"

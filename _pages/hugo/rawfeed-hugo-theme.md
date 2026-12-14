@@ -19,7 +19,7 @@ A customizable static site for blogs, personal pages, and portfolios, with RAWFe
 
 ## Quick start
 
-Install Git, curl, Node.js 22.23.4 or newer, npm, Hugo Extended 0.172.0 or newer, and standalone Dart Sass 1.109.0 or newer. Run:
+Install curl, tar, jq, Node.js 22.23.4 or newer, npm, Hugo Extended 0.172.0 or newer, and standalone Dart Sass 1.109.0 or newer. Run:
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-hugo.sh)"

@@ -20,7 +20,7 @@ Um site estático personalizável para blogs, páginas pessoais e portfólios, c
 
 ## Início rápido
 
-Instale Git, curl, Node.js 22.23.4 ou mais recente, npm, Hugo Extended 0.172.0 ou mais recente e Dart Sass standalone 1.109.0 ou mais recente. Execute:
+Instale curl, tar, jq, Node.js 22.23.4 ou mais recente, npm, Hugo Extended 0.172.0 ou mais recente e Dart Sass standalone 1.109.0 ou mais recente. Execute:
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-hugo.sh)"

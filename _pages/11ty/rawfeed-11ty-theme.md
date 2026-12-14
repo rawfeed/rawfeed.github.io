@@ -19,7 +19,7 @@ A customizable static site for blogs, personal pages, and portfolios, with RAWFe
 
 ## Quick start
 
-With Git, npm and Node.js 22.23.4 or newer installed, run:
+With curl, tar, jq, npm and Node.js 22.23.4 or newer installed, run:
 
 ```sh
 sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-11ty.sh)"
