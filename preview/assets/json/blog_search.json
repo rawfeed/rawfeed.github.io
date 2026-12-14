@@ -1,0 +1,25 @@
+[{
+      "title"    : "Welcome to Astro!",
+      "date"     : "Dec 12, 2026",
+      "tags"     : "welcome, astro, example",
+      "excerpt"  : "Welcome to the RAWFeed Astro sample page",
+      "url"      : "/preview/blog/welcome-to-astro/"
+    },{
+      "title"    : "Content styles and Codeblocks - Demonstration in the post",
+      "date"     : "Oct 04, 2025",
+      "tags"     : "example, codeblocks, style, include, chart, ruby, html, rust, raw",
+      "excerpt"  : "An example post for: Code Block and Styles",
+      "url"      : "/preview/blog/content-styles-and-codeblocks/"
+    },{
+      "title"    : "Codeblocks - Demonstration in the post",
+      "date"     : "Sep 25, 2025",
+      "tags"     : "example, codeblocks, ruby, html, rust, raw",
+      "excerpt"  : "This post demonstrates post codeblock",
+      "url"      : "/preview/blog/this-post-demonstrates-post-codeblocks/"
+    },{
+      "title"    : "Content styles - Demonstration in the post",
+      "date"     : "Sep 22, 2025",
+      "tags"     : "example, style, include, chart",
+      "excerpt"  : "This post demonstrates post content styles",
+      "url"      : "/preview/blog/this-post-demonstrates-post-content-styles/"
+    }]

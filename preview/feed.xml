@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <generator uri="https://rawfeed.github.io/rawfeed-jekyll/">rawfeed</generator>
+  <link href="/preview/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="/preview/" rel="alternate" type="text/html" hreflang="en-US"/>
+  <updated>2026-12-14T12:27:59.483Z</updated>
+  <id>/preview/feed.xml</id>
+  <title type="html">rawfeed</title>
+  <author><name>William C. Canin</name></author>
+  <entry>
+    <title type="html">Welcome to Astro!</title>
+    <link href="/preview/blog/welcome-to-astro/" rel="alternate" type="text/html"/>
+    <published>2026-12-12T16:45:34.000Z</published>
+    <updated>2026-12-12T16:48:11.000Z</updated>
+    <id>/preview/blog/welcome-to-astro/</id>
+    <category term="welcome"/>
+    <category term="astro"/>
+    <category term="example"/>
+    <content type="html" xml:base="/preview/blog/welcome-to-astro/">&lt;p&gt;You’ll find this post in the &lt;code&gt;_posts&lt;/code&gt; directory. Edit it and save the file: the development server reloads the page with your changes.&lt;/p&gt;
+&lt;p&gt;To start the local development server on port 4321, run:&lt;/p&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;npm run serve&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;Posts are Markdown files (&lt;code&gt;.md&lt;/code&gt;) stored in the &lt;code&gt;_posts&lt;/code&gt; directory. Each file starts with a frontmatter written in YAML, which defines metadata such as its layout, title, description, and publication date. Files in &lt;code&gt;_drafts&lt;/code&gt; are shown only while you are developing.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-yaml&quot;&gt;&lt;span class=&quot;cp&quot;&gt;---&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;layout:&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;blog/post&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;title:&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;Merry&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;Christmas!&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;date:&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;2026-25-12 00:00:45&lt;/span&gt; &lt;span class=&quot;m&quot;&gt;-0300&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;description:&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;May&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;the&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;spirit&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;of&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;Christmas&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;enter&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;your&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;life.&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;author:&lt;/span&gt; &lt;span class=&quot;kc&quot;&gt;null&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;comments:&lt;/span&gt; &lt;span class=&quot;kc&quot;&gt;false&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;toc:&lt;/span&gt;
+  &lt;span class=&quot;na&quot;&gt;enable:&lt;/span&gt; &lt;span class=&quot;kc&quot;&gt;true&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;update_date:&lt;/span&gt; &lt;span class=&quot;kc&quot;&gt;null&lt;/span&gt;
+&lt;span class=&quot;na&quot;&gt;categories:&lt;/span&gt; [&lt;span class=&quot;s&quot;&gt;christmas&lt;/span&gt;]
+&lt;span class=&quot;na&quot;&gt;tags:&lt;/span&gt; [&lt;span class=&quot;s&quot;&gt;party&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;celebration&lt;/span&gt;]
+&lt;span class=&quot;cp&quot;&gt;---&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;p&gt;RAWFeed-astro highlights code snippets. You can write code blocks directly in Markdown using backticks:&lt;/p&gt;
+&lt;figure class=&quot;highlight language-javascript&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;rouge-gutter&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1&amp;#10;2&amp;#10;3&amp;#10;4&amp;#10;5&amp;#10;6&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;k&quot;&gt;function&lt;/span&gt; &lt;span class=&quot;nf function_&quot;&gt;printHi&lt;/span&gt;(&lt;span class=&quot;n&quot;&gt;name&lt;/span&gt;) {&amp;#10;  &lt;span class=&quot;nv language_&quot;&gt;console&lt;/span&gt;.&lt;span class=&quot;nf function_&quot;&gt;log&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;`Hi, &lt;span class=&quot;n&quot;&gt;${name}&lt;/span&gt;`&lt;/span&gt;);&amp;#10;}&amp;#10;&amp;#10;&lt;span class=&quot;nf function_&quot;&gt;printHi&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Rawfeed&amp;quot;&lt;/span&gt;);&amp;#10;&lt;span class=&quot;c&quot;&gt;// prints &amp;#x27;Hi, Rawfeed&amp;#x27; to the console.&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;&lt;p&gt;RAWFeed-astro is built with Astro, which generates a static site: fast and flexible websites with no server to maintain.&lt;/p&gt;
+&lt;p&gt;Check out the &lt;a href=&quot;https://docs.astro.build/&quot;&gt;Astro documentation&lt;/a&gt; to learn more about what you can do with the framework.&lt;/p&gt;
+&lt;p&gt;You can also explore the source code and contribute on &lt;a href=&quot;https://github.com/withastro/astro&quot;&gt;Astro’s GitHub repository&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;If you have questions, visit the &lt;a href=&quot;https://astro.build/chat/&quot;&gt;official Astro community&lt;/a&gt;.&lt;/p&gt;</content>
+    <summary type="html">Welcome to the RAWFeed Astro sample page</summary>
+  </entry>
+  <entry>
+    <title type="html">Content styles and Codeblocks - Demonstration in the post</title>
+    <link href="/preview/blog/content-styles-and-codeblocks/" rel="alternate" type="text/html"/>
+    <published>2025-10-04T20:09:18.000Z</published>
+    <updated>2025-10-04T20:09:18.000Z</updated>
+    <id>/preview/blog/content-styles-and-codeblocks/</id>
+    <category term="example"/>
+    <category term="codeblocks"/>
+    <category term="style"/>
+    <category term="include"/>
+    <category term="chart"/>
+    <category term="ruby"/>
+    <category term="html"/>
+    <category term="rust"/>
+    <category term="raw"/>
+    <content type="html" xml:base="/preview/blog/content-styles-and-codeblocks/">&lt;blockquote&gt;
+&lt;p&gt;Note: This post create with command: &lt;code&gt;npm run rawfeed -- create:draft&lt;/code&gt;
+And then using the: &lt;code&gt;npm run rawfeed -- post:draft&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;theology-h1&quot;&gt;Theology (h1)&lt;/h1&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, &lt;code&gt;consectetur&lt;/code&gt; adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt. Vestibulum lacus tortor, ultricies id dignissim ac, bibendum in velit.&lt;/p&gt;
+&lt;h2 id=&quot;eschatology&quot;&gt;Eschatology&lt;/h2&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt. Vestibulum lacus tortor, ultricies id dignissim ac, bibendum in velit.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Curabitur dignissim accumsan rutrum.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;animals-h1&quot;&gt;Animals (h1)&lt;/h1&gt;
+&lt;p&gt;Proin convallis mi ac felis pharetra aliquam. Curabitur &lt;a href=&quot;/preview/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;dignissim accumsan&lt;/a&gt; rutrum. In arcu magna, aliquet vel pretium et, molestie et arcu.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Mauris lobortis nulla et felis ullamcorper bibendum.&lt;/em&gt; Phasellus et hendrerit mauris. Proin eget nibh a massa vestibulum pretium. Suspendisse eu nisl a ante aliquet bibendum quis a nunc. Praesent varius interdum vehicula. Aenean risus libero, placerat at vestibulum eget, ultricies eu enim. Praesent nulla tortor, malesuada adipiscing adipiscing sollicitudin, adipiscing eget est.&lt;/p&gt;
+&lt;h2 id=&quot;feline-h2&quot;&gt;Feline (h2)&lt;/h2&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. &lt;strong&gt;Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt.&lt;/strong&gt; Vestibulum lacus tortor, ultricies id dignissim ac, bibendum in velit.&lt;/p&gt;
+&lt;h3 id=&quot;cat-h3&quot;&gt;Cat (h3)&lt;/h3&gt;
+&lt;p&gt;Proin convallis mi ac felis pharetra aliquam. Curabitur dignissim accumsan rutrum. In arcu magna, aliquet vel pretium et, molestie et arcu. Mauris lobortis nulla et felis ullamcorper bibendum.&lt;/p&gt;
+&lt;p&gt;Phasellus et hendrerit mauris. Proin eget nibh a massa vestibulum pretium. Suspendisse eu nisl a ante aliquet bibendum quis a nunc.&lt;/p&gt;
+&lt;h3 id=&quot;tiger-h3&quot;&gt;Tiger (h3)&lt;/h3&gt;
+&lt;p&gt;Praesent varius interdum vehicula. Aenean risus libero, placerat at vestibulum eget, ultricies eu enim. Praesent nulla tortor, malesuada adipiscing adipiscing sollicitudin, adipiscing eget est.&lt;/p&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt.&lt;/p&gt;
+&lt;h1 id=&quot;lists&quot;&gt;Lists&lt;/h1&gt;
+&lt;h2 id=&quot;ordered-list&quot;&gt;Ordered list&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;First item, yo&lt;/li&gt;
+&lt;li&gt;Second item, dawg&lt;/li&gt;
+&lt;li&gt;Third item, what what?!&lt;/li&gt;
+&lt;li&gt;Fourth item, fo sheezy my neezy&lt;/li&gt;
+&lt;li&gt;Fifth item, nested!&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;list-with-subtitles&quot;&gt;List with subtitles&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;First item, yo&lt;/li&gt;
+&lt;li&gt;Second item, dawg&lt;/li&gt;
+&lt;li&gt;Third item, what what?!&lt;/li&gt;
+&lt;li&gt;Fourth item, fo sheezy my neezy&lt;/li&gt;
+&lt;li&gt;Fifth item, nested!&lt;ul&gt;
+&lt;li&gt;So la ti do&lt;/li&gt;
+&lt;li&gt;Ba-da-bing!&lt;/li&gt;
+&lt;li&gt;Ba-da-boom!&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;whaaat-a-checklist&quot;&gt;Whaaat, a checklist??&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Milk&lt;/li&gt;
+&lt;li&gt;&lt;input checked=&quot;&quot; disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Cookies&lt;ul&gt;
+&lt;li&gt;&lt;input checked=&quot;&quot; disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Classic Choco-chip&lt;/li&gt;
+&lt;li&gt;&lt;input checked=&quot;&quot; disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Sourdough Choco-chip&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Chee-ee-eeee-zzze!!!!&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&quot;quotes&quot;&gt;Quotes&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;normal citation&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;blockquote&gt;
+&lt;blockquote&gt;
+&lt;p&gt;double quote&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;line-separators&quot;&gt;Line separators&lt;/h1&gt;
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;hr&gt;
+&lt;h1 id=&quot;escaping-special-characters&quot;&gt;Escaping special characters&lt;/h1&gt;
+&lt;p&gt;*not in italics*&lt;/p&gt;
+&lt;h1 id=&quot;table&quot;&gt;Table&lt;/h1&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Title 1&lt;/th&gt;
+&lt;th&gt;Title 2&lt;/th&gt;
+&lt;th&gt;Title 3&lt;/th&gt;
+&lt;th&gt;Title 4&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;lorem&lt;/td&gt;
+&lt;td&gt;lorem ipsum&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h1 id=&quot;images-or-gifs-example&quot;&gt;Images or Gifs example&lt;/h1&gt;
+&lt;figure class=&quot;img-include-wrapper img-include-align-left&quot; style=&quot;float: left; margin-right: 10px; width: 300px;&quot;&gt;
+    &lt;img
+      src=&quot;https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXNqM21hNWtxeWtkMTh0ajIwc3prYmt3dmV0a3ptY2RyMDJrejlrYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9IgG50Fb7Mi0prBC/giphy.gif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;
+      alt=&quot;Hello!&quot;
+      style=&quot;display:block; width:100%; height: auto; border-radius: 2px; border: 1px solid #858585;&quot;
+      class=&quot;&quot;
+      /&gt;&lt;figcaption class=&quot;img-include-caption&quot;&gt;Example animated GIF — © Giphy&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt.
+&lt;em&gt;Mauris lobortis nulla et felis ullamcorper bibendum.&lt;/em&gt; Phasellus et hendrerit mauris. Proin eget nibh a massa vestibulum pretium. Suspendisse eu nisl a ante aliquet bibendum quis a nunc. Praesent varius interdum vehicula. Aenean risus libero, placerat at vestibulum eget, ultricies eu enim. Praesent nulla tortor, malesuada adipiscing adipiscing sollicitudin, adipiscing eget est.&lt;/p&gt;
+&lt;figure class=&quot;img-include-wrapper img-include-align-right&quot; style=&quot;float: right; margin-left: 10px; width: 300px;&quot;&gt;
+    &lt;img
+      src=&quot;https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXNqM21hNWtxeWtkMTh0ajIwc3prYmt3dmV0a3ptY2RyMDJrejlrYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9IgG50Fb7Mi0prBC/giphy.gif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;
+      alt=&quot;Hello!&quot;
+      style=&quot;display:block; width:100%; height: auto; border-radius: 2px; border: 1px solid #ddd;&quot;
+      class=&quot;&quot;
+      /&gt;&lt;figcaption class=&quot;img-include-caption&quot;&gt;Example animated GIF — © Giphy&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt.
+&lt;em&gt;Mauris lobortis nulla et felis ullamcorper bibendum.&lt;/em&gt; Phasellus et hendrerit mauris. Proin eget nibh a massa vestibulum pretium. Suspendisse eu nisl a ante aliquet bibendum quis a nunc. Praesent varius interdum vehicula. Aenean risus libero, placerat at vestibulum eget, ultricies eu enim. Praesent nulla tortor, malesuada adipiscing adipiscing sollicitudin, adipiscing eget est.&lt;/p&gt;
+&lt;figure class=&quot;img-include-wrapper img-include-align-center&quot; style=&quot;width: 100%;&quot;&gt;
+    &lt;img
+      src=&quot;https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMXNqM21hNWtxeWtkMTh0ajIwc3prYmt3dmV0a3ptY2RyMDJrejlrYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT9IgG50Fb7Mi0prBC/giphy.gif&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot;
+      alt=&quot;Hello!&quot;
+      style=&quot;display:block; width:100%; height: auto; border-radius: 2px; border: 1px solid #46e038;&quot;
+      class=&quot;&quot;
+      /&gt;&lt;figcaption class=&quot;img-include-caption&quot;&gt;Example animated GIF — © Giphy&lt;/figcaption&gt;&lt;/figure&gt;&lt;p&gt;Praesent varius interdum vehicula. Aenean risus libero, placerat at vestibulum eget, ultricies eu enim. Praesent nulla tortor, malesuada adipiscing adipiscing sollicitudin, adipiscing eget est.&lt;/p&gt;
+&lt;h1 id=&quot;video-youtube&quot;&gt;Video YouTube&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Note: You must copy the embed link&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class=&quot;video-wrapper&quot;&gt;
+  &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/AaCMvEXM-HQ&quot; title=&quot;Video&quot;
+    frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; referrerpolicy=&quot;strict-origin-when-cross-origin&quot; allowfullscreen&gt;
+  &lt;/iframe&gt;
+  &lt;noscript&gt;
+    &lt;p&gt;The video is not available for embedding. &lt;a href=&quot;https://youtu.be/AaCMvEXM-HQ?si=gDTd62u5rBR2r5Zf&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Watch it on its original page&lt;/a&gt;.
+    &lt;/p&gt;
+  &lt;/noscript&gt;
+&lt;/div&gt;&lt;h1 id=&quot;tabs-example&quot;&gt;Tabs example&lt;/h1&gt;
+&lt;div class=&quot;tabs-start&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;p&gt;tab1: Installation&lt;/p&gt;
+&lt;p&gt;Tab 1 content — can contain &lt;strong&gt;markdown&lt;/strong&gt;, images, code, etc.&lt;/p&gt;
+&lt;p&gt;tab2: Settings&lt;/p&gt;
+&lt;p&gt;Tab 2 content — everything is set up normally.&lt;/p&gt;
+&lt;!-- endtabs --&gt;
+&lt;div class=&quot;tabs-end&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;h1 id=&quot;details-example&quot;&gt;Details example&lt;/h1&gt;
+&lt;div class=&quot;details-start&quot; data-summary=&quot;How install&quot;&gt;&lt;/div&gt;&lt;p&gt;Here&amp;#39;s the &lt;strong&gt;expanded&lt;/strong&gt; content — it may have Markdown, code, lists, etc.&lt;/p&gt;
+&lt;!-- enddetails --&gt;
+&lt;div class=&quot;details-end&quot;&gt;&lt;/div&gt;&lt;h1 id=&quot;alerts&quot;&gt;Alerts&lt;/h1&gt;
+&lt;h2 id=&quot;success&quot;&gt;Success&lt;/h2&gt;
+&lt;div class=&quot;alert alert-success&quot;&gt;
+  &lt;p&gt;  Congratulations! Your theme is working.&lt;/p&gt;&lt;/div&gt;&lt;h2 id=&quot;danger&quot;&gt;Danger&lt;/h2&gt;
+&lt;div class=&quot;alert alert-danger&quot;&gt;
+  &lt;p&gt;  Danger! Do not remove this example&lt;/p&gt;&lt;/div&gt;&lt;h2 id=&quot;warning&quot;&gt;Warning&lt;/h2&gt;
+&lt;div class=&quot;alert alert-warning&quot;&gt;
+  &lt;p&gt;  Warning! This is just an example&lt;/p&gt;&lt;/div&gt;&lt;h1 id=&quot;charts-example&quot;&gt;Charts example&lt;/h1&gt;
+&lt;div class=&quot;chart-box&quot;&gt;
+&lt;canvas class=&quot;chart&quot; id=&quot;chart-sales&quot;
+  data-label=&quot;Sales&quot; data-type=&quot;bar&quot;
+  data-labels=&quot;January,February,March,April,May&quot; data-data=&quot;10,13,20,25,50&quot; data-color=&quot;#00bfffff&quot;&gt;&lt;/canvas&gt;
+&lt;/div&gt;&lt;script src=&quot;/preview/assets/js/chart-loader.js&quot; data-src=&quot;/preview/assets/vendors/chartjs-4.6.3/chart.umd.js&quot; defer&gt;&lt;/script&gt;&lt;h1 id=&quot;socials-networks-links&quot;&gt;Socials networks links&lt;/h1&gt;
+&lt;div class=&quot;container socials&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-sm d-flex justify-content-center&quot; style=&quot;padding: 0 !important;&quot;&gt;&lt;a class=&quot;socials-link&quot; title=&quot;Rawfeed Astro GitHub&quot; href=&quot;https://github.com/rawfeed/rawfeed-astro/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Rawfeed Astro GitHub&lt;/a&gt;&lt;strong class=&quot;separator&quot;&gt;⨟&lt;/strong&gt;&lt;a class=&quot;socials-link&quot; title=&quot;Rawfeed Projects&quot; href=&quot;https://rawfeed.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Rawfeed Projects&lt;/a&gt;&lt;strong class=&quot;separator&quot;&gt;⨟&lt;/strong&gt;&lt;/div&gt;  &lt;/div&gt;
+&lt;/div&gt;&lt;h1 id=&quot;blockcodes&quot;&gt;Blockcodes&lt;/h1&gt;
+&lt;p&gt;An article with various blocks of highlighted code snippets.&lt;/p&gt;
+&lt;h2 id=&quot;html-code-using-crase&quot;&gt;HTML code using crase &lt;code&gt; &lt;/code&gt; `&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-html&quot;&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;
+  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt;
+  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;Hello, World!&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;
+  &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;javascript-code-using-crase&quot;&gt;JavaScript code using crase &lt;code&gt; &lt;/code&gt; `&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-javascript&quot;&gt;&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; { &lt;span class=&quot;nf class_&quot;&gt;Layout&lt;/span&gt; } &lt;span class=&quot;k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&amp;quot;./layout.js&amp;quot;&lt;/span&gt;;
+
+&lt;span class=&quot;k&quot;&gt;class&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;Bar&lt;/span&gt; {
+  &lt;span class=&quot;k&quot;&gt;static&lt;/span&gt; &lt;span class=&quot;nv constant_&quot;&gt;LIPSUM&lt;/span&gt; = &lt;span class=&quot;s&quot;&gt;&amp;quot;lorem ipsum dolor sit&amp;quot;&lt;/span&gt;;
+
+  #layout;
+
+  &lt;span class=&quot;nf function_&quot;&gt;constructor&lt;/span&gt;(&lt;span class=&quot;n&quot;&gt;&lt;/span&gt;) {
+    &lt;span class=&quot;nv language_&quot;&gt;this&lt;/span&gt;.#layout = &lt;span class=&quot;k&quot;&gt;new&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;Layout&lt;/span&gt;();
+  }
+
+  &lt;span class=&quot;c&quot;&gt;// instance method&lt;/span&gt;
+  &lt;span class=&quot;nf function_&quot;&gt;profile&lt;/span&gt;(&lt;span class=&quot;n&quot;&gt;&lt;/span&gt;) {
+    &lt;span class=&quot;k&quot;&gt;try&lt;/span&gt; {
+      &lt;span class=&quot;nf function_&quot;&gt;measureTime&lt;/span&gt;(&lt;span class=&quot;nf&quot;&gt;() =&amp;gt;&lt;/span&gt; {
+        &lt;span class=&quot;nf function_&quot;&gt;compile&lt;/span&gt;(&lt;span class=&quot;nv language_&quot;&gt;this&lt;/span&gt;.#layout);
+        &lt;span class=&quot;nv language_&quot;&gt;this&lt;/span&gt;.#layout.&lt;span class=&quot;nf function_&quot;&gt;renderWith&lt;/span&gt;(&lt;span class=&quot;nf class_&quot;&gt;Bar&lt;/span&gt;.&lt;span class=&quot;n&quot;&gt;LIPSUM&lt;/span&gt;);
+      });
+    } &lt;span class=&quot;k&quot;&gt;catch&lt;/span&gt; (error) {
+      &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; (error &lt;span class=&quot;k&quot;&gt;instanceof&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;RangeError&lt;/span&gt;) &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;kc&quot;&gt;false&lt;/span&gt;;
+      &lt;span class=&quot;k&quot;&gt;throw&lt;/span&gt; error;
+    }
+  }
+}
+
+&lt;span class=&quot;c&quot;&gt;// Execute code&lt;/span&gt;
+&lt;span class=&quot;k&quot;&gt;new&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;Bar&lt;/span&gt;().&lt;span class=&quot;nf function_&quot;&gt;profile&lt;/span&gt;();&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;sass-code-using-crase&quot;&gt;Sass code using crase &lt;code&gt; &lt;/code&gt; `&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-sass&quot;&gt;@import &amp;quot;base&amp;quot;
+
+.card
+  display: inline-block
+  margin: 0
+  padding: 0
+
+  &amp;amp;:hover
+    color: #ab45ef;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;block-raw&quot;&gt;Block raw&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-liquid&quot;&gt;{%- assign foo = page.foo | bar: &amp;#39;baz&amp;#39; -%}
+{{ foo }}&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;html-using-highlight-with-numbers&quot;&gt;HTML using { % highlight % } with numbers&lt;/h2&gt;
+&lt;figure class=&quot;highlight language-html&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;rouge-gutter&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1&amp;#10;2&amp;#10;3&amp;#10;4&amp;#10;5&amp;#10;6&amp;#10;7&amp;#10;8&amp;#10;9&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;meta&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;charset&lt;/span&gt;=&lt;span class=&quot;s&quot;&gt;&amp;quot;utf-8&amp;quot;&lt;/span&gt; /&amp;gt;&lt;/span&gt;&amp;#10;    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;title&lt;/span&gt;&amp;gt;&lt;/span&gt;Hello World&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;title&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;Hello, World!&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h2 id=&quot;rust-using-highlight-with-numbers-and-marking-lines&quot;&gt;Rust using { % highlight % } with numbers and marking lines&lt;/h2&gt;
+&lt;figure class=&quot;highlight language-rust&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;rouge-gutter&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1&amp;#10;2&amp;#10;3&amp;#10;4&amp;#10;5&amp;#10;6&amp;#10;7&amp;#10;8&amp;#10;9&amp;#10;10&amp;#10;11&amp;#10;12&amp;#10;13&amp;#10;14&amp;#10;15&amp;#10;16&amp;#10;17&amp;#10;18&amp;#10;19&amp;#10;20&amp;#10;21&amp;#10;22&amp;#10;23&amp;#10;24&amp;#10;25&amp;#10;26&amp;#10;27&amp;#10;28&amp;#10;29&amp;#10;30&amp;#10;31&amp;#10;32&amp;#10;33&amp;#10;34&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;mark&gt;&lt;span class=&quot;c&quot;&gt;// main.rs&lt;/span&gt;&lt;/mark&gt;&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;use&lt;/span&gt; std::collections::HashMap;&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;fn&lt;/span&gt; &lt;span class=&quot;nf function_&quot;&gt;main&lt;/span&gt;() {&amp;#10;&amp;#10;&lt;mark&gt;&lt;span class=&quot;k&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;workflow&lt;/span&gt;: HashMap&amp;lt;&amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt;, HashMap&amp;lt;&amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt;, &lt;span class=&quot;kt&quot;&gt;Vec&lt;/span&gt;&amp;lt;&amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt;&amp;gt;&amp;gt;&amp;gt; = HashMap::&lt;span class=&quot;nf function_ invoke__&quot;&gt;from&lt;/span&gt;([&lt;/mark&gt;&amp;#10;(&amp;#10;&lt;span class=&quot;s&quot;&gt;&amp;quot;My Main Tech Stack&amp;quot;&lt;/span&gt;,&amp;#10;HashMap::&lt;span class=&quot;nf function_ invoke__&quot;&gt;from&lt;/span&gt;([&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Languages&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;Rust&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Python&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Shell Script&amp;quot;&lt;/span&gt;]),&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Frontend&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;HTML&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;CSS&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;SASS&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Bootstrap&amp;quot;&lt;/span&gt;]),&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Database&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;PostGreSQL&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;MySQL&amp;quot;&lt;/span&gt;]),&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Tools&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;VSCode&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Vim&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;JetBrains IDEs&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Git&amp;quot;&lt;/span&gt;]),&amp;#10;&lt;mark&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;OS&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;Linux&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Windows&amp;quot;&lt;/span&gt;]),&lt;/mark&gt;&amp;#10;]),&amp;#10;),&amp;#10;]);&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;yt_link&lt;/span&gt;: &amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt; = &lt;span class=&quot;s&quot;&gt;&amp;quot;https://www.youtube.com/c/williamcanin&amp;quot;&lt;/span&gt;;&amp;#10;&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Hello, World!&amp;quot;&lt;/span&gt;);&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;My name is William, and I am a programming and hacking enthusiast.&amp;quot;&lt;/span&gt;);&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; (key, value) &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;amp;workflow {&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;{}:&amp;quot;&lt;/span&gt;, key);&amp;#10;&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; (inner_key, inner_value) &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; value {&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot; {}: {:?}&amp;quot;&lt;/span&gt;, inner_key, inner_value);&amp;#10;}&amp;#10;}&amp;#10;&amp;#10;&lt;mark&gt;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;YouTube::&amp;gt; {}&amp;quot;&lt;/span&gt;, yt_link);&lt;/mark&gt;&amp;#10;&amp;#10;}&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;</content>
+    <summary type="html">An example post for: Code Block and Styles</summary>
+  </entry>
+  <entry>
+    <title type="html">Codeblocks - Demonstration in the post</title>
+    <link href="/preview/blog/this-post-demonstrates-post-codeblocks/" rel="alternate" type="text/html"/>
+    <published>2025-09-25T13:36:34.000Z</published>
+    <updated>2025-09-28T10:16:01.000Z</updated>
+    <id>/preview/blog/this-post-demonstrates-post-codeblocks/</id>
+    <category term="example"/>
+    <category term="codeblocks"/>
+    <category term="ruby"/>
+    <category term="html"/>
+    <category term="rust"/>
+    <category term="raw"/>
+    <content type="html" xml:base="/preview/blog/this-post-demonstrates-post-codeblocks/">&lt;blockquote&gt;
+&lt;p&gt;Note: This post create with command: &lt;code&gt;npm run rawfeed -- create:draft&lt;/code&gt;
+And then using the: &lt;code&gt;npm run rawfeed -- post:draft&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;block-codes&quot;&gt;Block codes&lt;/h1&gt;
+&lt;p&gt;An article with various blocks of highlighted code snippets.&lt;/p&gt;
+&lt;h2 id=&quot;html-code-using-crasis&quot;&gt;HTML code using crasis &lt;code&gt; &lt;/code&gt; `&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-html&quot;&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;
+  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt;
+  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;Hello, World!&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;
+  &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;javascript-code-using-crase&quot;&gt;JavaScript code using crase &lt;code&gt; &lt;/code&gt; `&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-javascript&quot;&gt;&lt;span class=&quot;k&quot;&gt;import&lt;/span&gt; { &lt;span class=&quot;nf class_&quot;&gt;Layout&lt;/span&gt; } &lt;span class=&quot;k&quot;&gt;from&lt;/span&gt; &lt;span class=&quot;s&quot;&gt;&amp;quot;./layout.js&amp;quot;&lt;/span&gt;;
+
+&lt;span class=&quot;k&quot;&gt;class&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;Bar&lt;/span&gt; {
+  &lt;span class=&quot;k&quot;&gt;static&lt;/span&gt; &lt;span class=&quot;nv constant_&quot;&gt;LIPSUM&lt;/span&gt; = &lt;span class=&quot;s&quot;&gt;&amp;quot;lorem ipsum dolor sit&amp;quot;&lt;/span&gt;;
+
+  #layout;
+
+  &lt;span class=&quot;nf function_&quot;&gt;constructor&lt;/span&gt;(&lt;span class=&quot;n&quot;&gt;&lt;/span&gt;) {
+    &lt;span class=&quot;nv language_&quot;&gt;this&lt;/span&gt;.#layout = &lt;span class=&quot;k&quot;&gt;new&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;Layout&lt;/span&gt;();
+  }
+
+  &lt;span class=&quot;c&quot;&gt;// instance method&lt;/span&gt;
+  &lt;span class=&quot;nf function_&quot;&gt;profile&lt;/span&gt;(&lt;span class=&quot;n&quot;&gt;&lt;/span&gt;) {
+    &lt;span class=&quot;k&quot;&gt;try&lt;/span&gt; {
+      &lt;span class=&quot;nf function_&quot;&gt;measureTime&lt;/span&gt;(&lt;span class=&quot;nf&quot;&gt;() =&amp;gt;&lt;/span&gt; {
+        &lt;span class=&quot;nf function_&quot;&gt;compile&lt;/span&gt;(&lt;span class=&quot;nv language_&quot;&gt;this&lt;/span&gt;.#layout);
+        &lt;span class=&quot;nv language_&quot;&gt;this&lt;/span&gt;.#layout.&lt;span class=&quot;nf function_&quot;&gt;renderWith&lt;/span&gt;(&lt;span class=&quot;nf class_&quot;&gt;Bar&lt;/span&gt;.&lt;span class=&quot;n&quot;&gt;LIPSUM&lt;/span&gt;);
+      });
+    } &lt;span class=&quot;k&quot;&gt;catch&lt;/span&gt; (error) {
+      &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; (error &lt;span class=&quot;k&quot;&gt;instanceof&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;RangeError&lt;/span&gt;) &lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;kc&quot;&gt;false&lt;/span&gt;;
+      &lt;span class=&quot;k&quot;&gt;throw&lt;/span&gt; error;
+    }
+  }
+}
+
+&lt;span class=&quot;c&quot;&gt;// Execute code&lt;/span&gt;
+&lt;span class=&quot;k&quot;&gt;new&lt;/span&gt; &lt;span class=&quot;nf class_&quot;&gt;Bar&lt;/span&gt;().&lt;span class=&quot;nf function_&quot;&gt;profile&lt;/span&gt;();&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;sass-code-using-crasis&quot;&gt;Sass code using crasis &lt;code&gt; &lt;/code&gt; `&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-sass&quot;&gt;@import &amp;quot;base&amp;quot;
+
+.card
+  display: inline-block
+  margin: 0
+  padding: 0
+
+  &amp;amp;:hover
+    color: #ab45ef;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;block-raw&quot;&gt;Block raw&lt;/h2&gt;
+&lt;div class=&quot;highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code class=&quot;language-liquid&quot;&gt;{%- assign foo = page.foo | bar: &amp;#39;baz&amp;#39; -%}
+{{ foo }}&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;h2 id=&quot;html-using-highlight-with-numbers&quot;&gt;HTML using { % highlight % } with numbers&lt;/h2&gt;
+&lt;figure class=&quot;highlight language-html&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;rouge-gutter&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1&amp;#10;2&amp;#10;3&amp;#10;4&amp;#10;5&amp;#10;6&amp;#10;7&amp;#10;8&amp;#10;9&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;meta&lt;/span&gt; &lt;span class=&quot;na&quot;&gt;charset&lt;/span&gt;=&lt;span class=&quot;s&quot;&gt;&amp;quot;utf-8&amp;quot;&lt;/span&gt; /&amp;gt;&lt;/span&gt;&amp;#10;    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;title&lt;/span&gt;&amp;gt;&lt;/span&gt;Hello World&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;title&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;head&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;    &lt;span class=&quot;nt&quot;&gt;&amp;lt;&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;Hello, World!&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;p&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;  &lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;body&lt;/span&gt;&amp;gt;&lt;/span&gt;&amp;#10;&lt;span class=&quot;nt&quot;&gt;&amp;lt;/&lt;span class=&quot;nt&quot;&gt;html&lt;/span&gt;&amp;gt;&lt;/span&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;&lt;h2 id=&quot;rust-using-highlight-with-numbers-and-marking-lines&quot;&gt;Rust using { % highlight % } with numbers and marking lines&lt;/h2&gt;
+&lt;figure class=&quot;highlight language-rust&quot;&gt;&lt;table class=&quot;rouge-table&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td class=&quot;rouge-gutter&quot;&gt;&lt;pre class=&quot;lineno&quot;&gt;1&amp;#10;2&amp;#10;3&amp;#10;4&amp;#10;5&amp;#10;6&amp;#10;7&amp;#10;8&amp;#10;9&amp;#10;10&amp;#10;11&amp;#10;12&amp;#10;13&amp;#10;14&amp;#10;15&amp;#10;16&amp;#10;17&amp;#10;18&amp;#10;19&amp;#10;20&amp;#10;21&amp;#10;22&amp;#10;23&amp;#10;24&amp;#10;25&amp;#10;26&amp;#10;27&amp;#10;28&amp;#10;29&amp;#10;30&amp;#10;31&amp;#10;32&amp;#10;33&amp;#10;34&lt;/pre&gt;&lt;/td&gt;&lt;td class=&quot;code&quot;&gt;&lt;pre&gt;&lt;mark&gt;&lt;span class=&quot;c&quot;&gt;// main.rs&lt;/span&gt;&lt;/mark&gt;&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;use&lt;/span&gt; std::collections::HashMap;&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;fn&lt;/span&gt; &lt;span class=&quot;nf function_&quot;&gt;main&lt;/span&gt;() {&amp;#10;&amp;#10;&lt;mark&gt;&lt;span class=&quot;k&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;workflow&lt;/span&gt;: HashMap&amp;lt;&amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt;, HashMap&amp;lt;&amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt;, &lt;span class=&quot;kt&quot;&gt;Vec&lt;/span&gt;&amp;lt;&amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt;&amp;gt;&amp;gt;&amp;gt; = HashMap::&lt;span class=&quot;nf function_ invoke__&quot;&gt;from&lt;/span&gt;([&lt;/mark&gt;&amp;#10;(&amp;#10;&lt;span class=&quot;s&quot;&gt;&amp;quot;My Main Tech Stack&amp;quot;&lt;/span&gt;,&amp;#10;HashMap::&lt;span class=&quot;nf function_ invoke__&quot;&gt;from&lt;/span&gt;([&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Languages&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;Rust&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Python&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Shell Script&amp;quot;&lt;/span&gt;]),&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Frontend&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;HTML&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;CSS&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;SASS&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Bootstrap&amp;quot;&lt;/span&gt;]),&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Database&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;PostGreSQL&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;MySQL&amp;quot;&lt;/span&gt;]),&amp;#10;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Tools&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;VSCode&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Vim&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;JetBrains IDEs&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Git&amp;quot;&lt;/span&gt;]),&amp;#10;&lt;mark&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;OS&amp;quot;&lt;/span&gt;, &lt;span class=&quot;nb&quot;&gt;vec!&lt;/span&gt;[&lt;span class=&quot;s&quot;&gt;&amp;quot;Linux&amp;quot;&lt;/span&gt;, &lt;span class=&quot;s&quot;&gt;&amp;quot;Windows&amp;quot;&lt;/span&gt;]),&lt;/mark&gt;&amp;#10;]),&amp;#10;),&amp;#10;]);&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;let&lt;/span&gt; &lt;span class=&quot;nv&quot;&gt;yt_link&lt;/span&gt;: &amp;amp;&lt;span class=&quot;kt&quot;&gt;str&lt;/span&gt; = &lt;span class=&quot;s&quot;&gt;&amp;quot;https://www.youtube.com/c/williamcanin&amp;quot;&lt;/span&gt;;&amp;#10;&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;Hello, World!&amp;quot;&lt;/span&gt;);&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;My name is William, and I am a programming and hacking enthusiast.&amp;quot;&lt;/span&gt;);&amp;#10;&amp;#10;&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; (key, value) &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; &amp;amp;workflow {&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;{}:&amp;quot;&lt;/span&gt;, key);&amp;#10;&lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; (inner_key, inner_value) &lt;span class=&quot;k&quot;&gt;in&lt;/span&gt; value {&amp;#10;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot; {}: {:?}&amp;quot;&lt;/span&gt;, inner_key, inner_value);&amp;#10;}&amp;#10;}&amp;#10;&amp;#10;&lt;mark&gt;&lt;span class=&quot;nb&quot;&gt;println!&lt;/span&gt;(&lt;span class=&quot;s&quot;&gt;&amp;quot;YouTube::&amp;gt; {}&amp;quot;&lt;/span&gt;, yt_link);&lt;/mark&gt;&amp;#10;&amp;#10;}&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;</content>
+    <summary type="html">This post demonstrates post codeblock</summary>
+  </entry>
+  <entry>
+    <title type="html">Content styles - Demonstration in the post</title>
+    <link href="/preview/blog/this-post-demonstrates-post-content-styles/" rel="alternate" type="text/html"/>
+    <published>2025-09-22T20:24:04.000Z</published>
+    <updated>2025-09-28T10:16:01.000Z</updated>
+    <id>/preview/blog/this-post-demonstrates-post-content-styles/</id>
+    <category term="example"/>
+    <category term="style"/>
+    <category term="include"/>
+    <category term="chart"/>
+    <content type="html" xml:base="/preview/blog/this-post-demonstrates-post-content-styles/">&lt;blockquote&gt;
+&lt;p&gt;Note: This post create with command: &lt;code&gt;npm run rawfeed -- create:draft&lt;/code&gt;
+And then using the: &lt;code&gt;npm run rawfeed -- post:draft&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;theology-h1&quot;&gt;Theology (h1)&lt;/h1&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, &lt;code&gt;consectetur&lt;/code&gt; adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt. Vestibulum lacus tortor, ultricies id dignissim ac, bibendum in velit.&lt;/p&gt;
+&lt;h2 id=&quot;eschatology&quot;&gt;Eschatology&lt;/h2&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt. Vestibulum lacus tortor, ultricies id dignissim ac, bibendum in velit.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Curabitur dignissim accumsan rutrum.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;animals-h1&quot;&gt;Animals (h1)&lt;/h1&gt;
+&lt;p&gt;Proin convallis mi ac felis pharetra aliquam. Curabitur &lt;a href=&quot;/preview/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;dignissim accumsan&lt;/a&gt; rutrum. In arcu magna, aliquet vel pretium et, molestie et arcu.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Mauris lobortis nulla et felis ullamcorper bibendum.&lt;/em&gt; Phasellus et hendrerit mauris. Proin eget nibh a massa vestibulum pretium. Suspendisse eu nisl a ante aliquet bibendum quis a nunc. Praesent varius interdum vehicula. Aenean risus libero, placerat at vestibulum eget, ultricies eu enim. Praesent nulla tortor, malesuada adipiscing adipiscing sollicitudin, adipiscing eget est.&lt;/p&gt;
+&lt;h2 id=&quot;feline-h2&quot;&gt;Feline (h2)&lt;/h2&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. &lt;strong&gt;Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt.&lt;/strong&gt; Vestibulum lacus tortor, ultricies id dignissim ac, bibendum in velit.&lt;/p&gt;
+&lt;h3 id=&quot;cat-h3&quot;&gt;Cat (h3)&lt;/h3&gt;
+&lt;p&gt;Proin convallis mi ac felis pharetra aliquam. Curabitur dignissim accumsan rutrum. In arcu magna, aliquet vel pretium et, molestie et arcu. Mauris lobortis nulla et felis ullamcorper bibendum.&lt;/p&gt;
+&lt;p&gt;Phasellus et hendrerit mauris. Proin eget nibh a massa vestibulum pretium. Suspendisse eu nisl a ante aliquet bibendum quis a nunc.&lt;/p&gt;
+&lt;h3 id=&quot;tiger-h3&quot;&gt;Tiger (h3)&lt;/h3&gt;
+&lt;p&gt;Praesent varius interdum vehicula. Aenean risus libero, placerat at vestibulum eget, ultricies eu enim. Praesent nulla tortor, malesuada adipiscing adipiscing sollicitudin, adipiscing eget est.&lt;/p&gt;
+&lt;p&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce bibendum neque eget nunc mattis eu sollicitudin enim tincidunt.&lt;/p&gt;
+&lt;h1 id=&quot;lists&quot;&gt;Lists&lt;/h1&gt;
+&lt;h2 id=&quot;ordered-list&quot;&gt;Ordered list&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;First item, yo&lt;/li&gt;
+&lt;li&gt;Second item, dawg&lt;/li&gt;
+&lt;li&gt;Third item, what what?!&lt;/li&gt;
+&lt;li&gt;Fourth item, fo sheezy my neezy&lt;/li&gt;
+&lt;li&gt;Fifth item, nested!&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;list-with-subtitles&quot;&gt;List with subtitles&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;First item, yo&lt;/li&gt;
+&lt;li&gt;Second item, dawg&lt;/li&gt;
+&lt;li&gt;Third item, what what?!&lt;/li&gt;
+&lt;li&gt;Fourth item, fo sheezy my neezy&lt;/li&gt;
+&lt;li&gt;Fifth item, nested!&lt;ul&gt;
+&lt;li&gt;So la ti do&lt;/li&gt;
+&lt;li&gt;Ba-da-bing!&lt;/li&gt;
+&lt;li&gt;Ba-da-boom!&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;whaaat-a-checklist&quot;&gt;Whaaat, a checklist??&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Milk&lt;/li&gt;
+&lt;li&gt;&lt;input checked=&quot;&quot; disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Cookies&lt;ul&gt;
+&lt;li&gt;&lt;input checked=&quot;&quot; disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Classic Choco-chip&lt;/li&gt;
+&lt;li&gt;&lt;input checked=&quot;&quot; disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Sourdough Choco-chip&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;input disabled=&quot;&quot; type=&quot;checkbox&quot;&gt; Chee-ee-eeee-zzze!!!!&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&quot;table&quot;&gt;Table&lt;/h1&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Title 1&lt;/th&gt;
+&lt;th&gt;Title 2&lt;/th&gt;
+&lt;th&gt;Title 3&lt;/th&gt;
+&lt;th&gt;Title 4&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;lorem&lt;/td&gt;
+&lt;td&gt;lorem ipsum&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;td&gt;lorem ipsum dolor sit&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;h1 id=&quot;tabs-example&quot;&gt;Tabs example&lt;/h1&gt;
+&lt;div class=&quot;tabs-start&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;p&gt;tab1: Installation&lt;/p&gt;
+&lt;p&gt;Tab 1 content — can contain &lt;strong&gt;markdown&lt;/strong&gt;, images, code, etc.&lt;/p&gt;
+&lt;p&gt;tab2: Settings&lt;/p&gt;
+&lt;p&gt;Tab 2 content — everything is set up normally.&lt;/p&gt;
+&lt;!-- endtabs --&gt;
+&lt;div class=&quot;tabs-end&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;h1 id=&quot;alerts&quot;&gt;Alerts&lt;/h1&gt;
+&lt;h2 id=&quot;success&quot;&gt;Success&lt;/h2&gt;
+&lt;div class=&quot;alert alert-success&quot;&gt;
+  &lt;p&gt;  Congratulations! Your theme is working.&lt;/p&gt;&lt;/div&gt;&lt;h2 id=&quot;danger&quot;&gt;Danger&lt;/h2&gt;
+&lt;div class=&quot;alert alert-danger&quot;&gt;
+  &lt;p&gt;  Danger! Do not remove this example&lt;/p&gt;&lt;/div&gt;&lt;h2 id=&quot;warning&quot;&gt;Warning&lt;/h2&gt;
+&lt;div class=&quot;alert alert-warning&quot;&gt;
+  &lt;p&gt;  Warning! This is just an example&lt;/p&gt;&lt;/div&gt;&lt;h1 id=&quot;charts-example&quot;&gt;Charts example&lt;/h1&gt;
+&lt;div class=&quot;chart-box&quot;&gt;
+&lt;canvas class=&quot;chart&quot; id=&quot;chart-sales&quot;
+  data-label=&quot;Sales&quot; data-type=&quot;bar&quot;
+  data-labels=&quot;January,February,March,April,May&quot; data-data=&quot;10,13,20,25,50&quot; data-color=&quot;#3c7052ff&quot;&gt;&lt;/canvas&gt;
+&lt;/div&gt;&lt;script src=&quot;/preview/assets/js/chart-loader.js&quot; data-src=&quot;/preview/assets/vendors/chartjs-4.6.3/chart.umd.js&quot; defer&gt;&lt;/script&gt;&lt;h1 id=&quot;socials-networks-links&quot;&gt;Socials networks links&lt;/h1&gt;
+&lt;div class=&quot;container socials&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;div class=&quot;col-sm d-flex justify-content-center&quot; style=&quot;padding: 0 !important;&quot;&gt;&lt;a class=&quot;socials-link&quot; title=&quot;Rawfeed Astro GitHub&quot; href=&quot;https://github.com/rawfeed/rawfeed-astro/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Rawfeed Astro GitHub&lt;/a&gt;&lt;strong class=&quot;separator&quot;&gt;⨟&lt;/strong&gt;&lt;a class=&quot;socials-link&quot; title=&quot;Rawfeed Projects&quot; href=&quot;https://rawfeed.github.io/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Rawfeed Projects&lt;/a&gt;&lt;strong class=&quot;separator&quot;&gt;⨟&lt;/strong&gt;&lt;/div&gt;  &lt;/div&gt;
+&lt;/div&gt;</content>
+    <summary type="html">This post demonstrates post content styles</summary>
+  </entry>
+</feed>
