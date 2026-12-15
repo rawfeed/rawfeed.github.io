@@ -6,12 +6,62 @@ set -eu
 repo=rawfeed/rawfeed-astro
 minimum=22.23.4
 fail() { printf 'RAWFeed Astro: %s\n' "$*" >&2; exit 1; }
-usage() { printf 'Usage: %s [-v version] [destination]\n' "$0"; }
+usage() { printf 'Usage: %s [-v version | --repair-updater] [destination]\n' "$0"; }
+
+repair_updater() {
+  node --input-type=module - "$1" <<'NODE'
+import fs from 'node:fs';
+import path from 'node:path';
+import { createHash, randomUUID } from 'node:crypto';
+
+const root = process.argv[2];
+const original = 'ae280ee416ae57fd87970c0c935c58afe57d47d605e827eccbf8246e75b6be21';
+const corrected = 'b99423b30f7a89dad831639625be39c291f6948b5db640e7725027389a97214d';
+const digest = data => createHash('sha256').update(data).digest('hex');
+
+function repair() {
+  for (const dir of [root, path.join(root, 'scripts'), path.join(root, 'scripts/commands')]) {
+    if (!fs.lstatSync(dir).isDirectory()) throw new Error('Expected a directory: ' + dir);
+  }
+  const manifest = path.join(root, 'package.json');
+  const file = path.join(root, 'scripts/commands/update.mjs');
+  const info = fs.lstatSync(file);
+  if (!info.isFile() || !fs.lstatSync(manifest).isFile()) throw new Error('Expected regular project files.');
+  const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+  if (pkg.name !== 'rawfeed-astro') throw new Error('Expected a RAWFeed Astro site.');
+  const source = fs.readFileSync(file);
+  if (digest(source) === corrected) return console.log('Updater already repaired.');
+  if (!['1.0.0', '1.0.1'].includes(pkg.version) || digest(source) !== original) {
+    throw new Error('Unsupported version or customized updater. No files changed.');
+  }
+  const patched = source.toString().replace('(?:scripts|docs|tests)', 'scripts');
+  if (digest(patched) !== corrected) throw new Error('Updater verification failed.');
+  const temporary = file + '.' + randomUUID();
+  try {
+    fs.writeFileSync(temporary, patched, { flag: 'wx', mode: info.mode });
+    if (!fs.readFileSync(file).equals(source)) throw new Error('Updater changed during repair.');
+    fs.renameSync(temporary, file);
+  } finally {
+    fs.rmSync(temporary, { force: true });
+  }
+  console.log('RAWFeed Astro updater repaired.');
+}
+
+try {
+  repair();
+} catch (error) {
+  console.error('RAWFeed Astro: ' + error.message);
+  process.exitCode = 1;
+}
+NODE
+}
 
 version=
+repair=false
 while [ "$#" -gt 0 ]; do
   case $1 in
     -h|--help) usage; exit 0 ;;
+    --repair-updater) repair=true; shift ;;
     -v)
       [ -z "$version" ] || fail 'Specify one version.'
       [ "$#" -ge 2 ] || fail 'Pass a version after -v (for example, 1.0.1).'
@@ -29,7 +79,10 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 [ "$#" -le 1 ] || fail 'Specify one destination.'
-if [ "$#" -eq 0 ]; then
+if [ "$repair" = true ]; then
+  [ -z "$version" ] || fail 'Use --repair-updater without -v.'
+  destination=${1-.}
+elif [ "$#" -eq 0 ]; then
   printf 'Destination [rawfeed-astro]: '
   read -r destination || fail 'No destination provided.'
   destination=${destination:-rawfeed-astro}
@@ -41,13 +94,7 @@ case $destination in /*) ;; *) destination=$PWD/$destination ;; esac
 while [ "${destination%/}" != "$destination" ] && [ "$destination" != / ]; do
   destination=${destination%/}
 done
-[ ! -e "$destination" ] && [ ! -L "$destination" ] ||
-  fail "Destination already exists: $destination"
-
 command -v node >/dev/null || fail "Install Node.js $minimum or newer."
-for command in curl tar npm; do
-  command -v "$command" >/dev/null || fail "Install $command first."
-done
 node -e '
   const required = process.argv[1].split(".").map(Number);
   const current = process.versions.node.split(".").map(Number);
@@ -57,6 +104,16 @@ node -e '
   }
 ' "$minimum" || fail "Node.js $minimum or newer is required (found $(node --version))."
 
+if [ "$repair" = true ]; then
+  repair_updater "$destination"
+  exit 0
+fi
+[ ! -e "$destination" ] && [ ! -L "$destination" ] ||
+  fail "Destination already exists: $destination"
+
+for command in curl tar npm; do
+  command -v "$command" >/dev/null || fail "Install $command first."
+done
 if [ -n "$version" ]; then
   tag=v$version
 else
@@ -99,6 +156,9 @@ mkdir "$destination" || fail "Could not create destination: $destination"
 incomplete_destination=$destination
 tar -xzf "$archive" --strip-components=1 -C "$destination" || fail 'Could not extract the GitHub archive.'
 cd "$destination"
+case $tag in
+  v1.0.0|v1.0.1) repair_updater "$destination" ;;
+esac
 rm -rf .github docs tests DEVELOPMENT.md || fail 'Could not remove development files.'
 [ -f package-lock.json ] || fail 'package-lock.json is required.'
 npm ci --omit=dev || fail 'npm ci failed.'

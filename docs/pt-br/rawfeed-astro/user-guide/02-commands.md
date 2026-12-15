@@ -109,3 +109,20 @@ O comando verifica cada resposta antes de gravar o arquivo. A estrutura do front
 `translate --install-skill` copia as instruções de tradução (a skill `rawfeed-translate`) para `.claude/skills/` no Claude Code e no OpenCode, e para `.agents/skills/` no Codex e no OpenCode.
 
 Se a cota de uso do agente se esgotar, o comando para, deixa os arquivos restantes sem tradução e termina com status 2. Execute-o novamente mais tarde para continuar. Um problema de autenticação também interrompe o comando, com status 1. Outros erros fazem o arquivo ser ignorado e o comando terminar com status 1.
+
+## Atualizar o tema
+
+Execute `npm run update` na raiz do site para instalar a versão estável mais recente do GitHub. Para conferir as alterações sem aplicá-las, execute `npm run update -- --dry-run`.
+
+Novas instalações Astro 1.0.0 e 1.0.1 reparam automaticamente o atualizador original. Se um site existente de uma dessas versões ainda tiver esse atualizador, execute o instalador na pasta do site:
+
+```sh
+sh -c "$(curl -fsSL https://rawfeed.github.io/install/rawfeed-astro.sh)" -- --repair-updater
+```
+
+O caminho do site é opcional; se omitido, a pasta atual será usada. O reparo é idempotente. Ele valida a versão do site e o conteúdo do atualizador original, e não altera um atualizador personalizado ou não compatível. Depois do reparo, confira as alterações e aplique a atualização:
+
+```sh
+npm run update -- --dry-run
+npm run update
+```
