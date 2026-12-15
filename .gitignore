@@ -1,4 +1,5 @@
 _site/
+/_data/project_versions.json
 _remote/
 tmp/
 node_modules/

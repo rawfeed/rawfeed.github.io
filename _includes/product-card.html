@@ -1,7 +1,8 @@
 <li class="project-row">
   <h3><a href="{% if include.url %}{{ include.url | relative_url }}{% else %}{{ include.github_url }}{% endif %}">{{ include.slug }}</a></h3>
   <div>
-    <span class="meta">{% if include.version %}v{{ include.version }}{% else %}{{ include.status }}{% endif %}</span>
+    {% assign version = site.data.project_versions[include.slug] | default: include.status %}
+    {% if version %}<span class="meta">{{ version | escape }}</span>{% endif %}
     <p>{{ include.description }}</p>
     <div class="link-row">
       {% if include.docs %}
