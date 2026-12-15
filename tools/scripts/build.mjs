@@ -8,6 +8,26 @@ import kleur from 'kleur';
 
 const buildDir = '_site';
 
+async function syncProjectVersions() {
+  const projects = ['rawfeed-astro', 'rawfeed-jekyll', 'rawfeed-hugo', 'rawfeed-11ty'];
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
+
+  const versions = await Promise.all(projects.map(async project => {
+    const response = await fetch('https://api.github.com/repos/rawfeed/' + project + '/releases/latest', {
+      headers,
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!response.ok) throw new Error(project + ': GitHub returned HTTP ' + response.status);
+    const { tag_name: tag } = await response.json();
+    if (typeof tag !== 'string' || !/^v?\d+\.\d+\.\d+$/.test(tag)) {
+      throw new Error(project + ': unexpected release tag ' + tag);
+    }
+    return [project, tag.replace(/^v?/, 'v')];
+  }));
+  await fs.writeFile('_data/project_versions.json', JSON.stringify(Object.fromEntries(versions), null, 2) + '\n');
+}
+
 // Minifies all JavaScript files in the build directory
 async function minifyJavaScript() {
   console.log(kleur.yellow('Minifying JavaScript files...'));
@@ -66,6 +86,8 @@ async function minifyHtml() {
 async function main() {
   console.log(kleur.cyan('Starting the build process...'));
   try {
+    console.log(kleur.blue('Fetching project releases from GitHub...'));
+    await syncProjectVersions();
     console.log(kleur.blue('Running the Jekyll build...'));
     await execa('npm', ['run', 'jekyll:build'], { stdio: 'inherit' });
     console.log(kleur.green('Jekyll build complete'));
